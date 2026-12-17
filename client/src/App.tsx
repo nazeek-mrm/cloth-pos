@@ -11,7 +11,6 @@ const Products = lazy(() => import('./pages/Products'));
 const ProductForm = lazy(() => import('./pages/ProductForm'));
 const Catalog = lazy(() => import('./pages/Catalog'));
 const Sell = lazy(() => import('./pages/Sell'));
-const Shift = lazy(() => import('./pages/Shift'));
 const Bills = lazy(() => import('./pages/Bills'));
 const Customers = lazy(() => import('./pages/Customers'));
 const Inventory = lazy(() => import('./pages/Inventory'));
@@ -34,7 +33,6 @@ function Guard({ roles, children }: { roles: Role[]; children: ReactNode }) {
 const pages: Record<string, ReactNode> = {
   '/': <Dashboard />,
   '/sell': <Sell />,
-  '/shift': <Shift />,
   '/bills': <Bills />,
   '/orders': <OnlineOrders />,
   '/customers': <Customers />,

@@ -104,20 +104,11 @@ class PosWorkflowTest extends TestCase
         $this->assertSame(15, StockService::stock($this->variant->id));
     }
 
-    public function test_shift_discount_limits_split_payment_and_loyalty_points(): void
+    public function test_discount_limits_split_payment_and_loyalty_points(): void
     {
         $customer = Customer::create(['name' => 'Nimal Perera', 'phone' => '0771234567']);
 
         Sanctum::actingAs($this->cashier);
-
-        // Cannot sell without an open shift
-        $this->postJson('/api/sales', [
-            'items'    => [['variant_id' => $this->variant->id, 'qty' => 1]],
-            'payments' => [['method' => 'cash', 'amount' => 350000]],
-        ])->assertStatus(422);
-
-        // Open shift
-        $this->postJson('/api/shifts/open', ['opening_cash' => 500000])->assertCreated();
 
         // Cashier discount above 10% (350,000 -> 50,000 = ~14.3%) is refused
         $this->postJson('/api/sales', [
@@ -132,7 +123,7 @@ class PosWorkflowTest extends TestCase
             'payments' => [['method' => 'cash', 'amount' => 4200000]],
         ])->assertStatus(422);
 
-        // Valid split payment sale (2 x 350,000 = 700,000 cents = LKR 7,000 -> 70 points)
+        // Valid sale directly without needing an open shift (2 x 350,000 = 700,000 cents = LKR 7,000 -> 70 points)
         $res = $this->postJson('/api/sales', [
             'customer_id' => $customer->id,
             'items'       => [['variant_id' => $this->variant->id, 'qty' => 2]],
@@ -146,9 +137,8 @@ class PosWorkflowTest extends TestCase
         $this->assertSame(70, $customer->fresh()->points);
         $this->assertNotEmpty($res->json('invoice_no'));
 
-        // Manager can apply >10% discount on their own open shift
+        // Manager can apply >10% discount directly without opening a shift
         Sanctum::actingAs($this->manager);
-        $this->postJson('/api/shifts/open', ['opening_cash' => 100000])->assertCreated();
         $this->postJson('/api/sales', [
             'items'         => [['variant_id' => $this->variant->id, 'qty' => 1]],
             'bill_discount' => 50000,

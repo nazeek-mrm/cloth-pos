@@ -106,7 +106,7 @@ function BillModal({ id, onClose }: { id: number; onClose: () => void }) {
   const bill = useQuery({ queryKey: ['sale', id], queryFn: async () => (await api.get<SaleDetail>(`/sales/${id}`)).data });
 
   const refresh = () => {
-    ['sale', 'sales', 'inventory', 'pos-variants', 'dashboard', 'shift'].forEach((k) => qc.invalidateQueries({ queryKey: [k] }));
+    ['sale', 'sales', 'inventory', 'pos-variants', 'dashboard'].forEach((k) => qc.invalidateQueries({ queryKey: [k] }));
   };
 
   const voidBill = useMutation({

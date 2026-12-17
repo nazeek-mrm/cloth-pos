@@ -1,48 +1,14 @@
-import { type FormEvent, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, errMsg } from '../lib/api';
 import { centsToLKR, lkrToCents, variantLabel } from '../lib/format';
 import { formatLKR } from '../lib/money';
-import type { CustomerLite, Named, Paginated, PosVariant, SaleDetail, ShiftCurrent } from '../lib/types';
+import type { CustomerLite, Named, Paginated, PosVariant, SaleDetail } from '../lib/types';
 import { btnOutline, btnPrimary, inputCls, labelCls } from '../lib/ui';
 import { type CartLine, cartTotals, useCart } from '../store/cart';
 import { Icon } from '../components/Icon';
 import { Receipt } from '../components/Receipt';
 import { ErrorBox, Modal } from '../components/ui';
-
-/* ---------- open shift ---------- */
-function OpenShift() {
-  const qc = useQueryClient();
-  const [cash, setCash] = useState('');
-  const [error, setError] = useState('');
-  const open = useMutation({
-    mutationFn: () => api.post('/shifts/open', { opening_cash: lkrToCents(cash) }),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['shift'] }),
-    onError: (e) => setError(errMsg(e)),
-  });
-
-  return (
-    <div className="mx-auto mt-10 max-w-md card p-6">
-      <h1 className="font-serif text-2xl font-semibold text-wine">Open your shift</h1>
-      <p className="mt-1 text-sm text-mauve">Count the cash in the drawer and enter it to start selling.</p>
-      <form
-        className="mt-5"
-        onSubmit={(e: FormEvent) => {
-          e.preventDefault();
-          setError('');
-          open.mutate();
-        }}
-      >
-        <ErrorBox message={error} />
-        <label className={labelCls}>Opening cash (LKR)</label>
-        <input className={inputCls} inputMode="decimal" value={cash} onChange={(e) => setCash(e.target.value)} autoFocus />
-        <button className={`${btnPrimary} mt-4 w-full`} disabled={open.isPending}>
-          Start shift
-        </button>
-      </form>
-    </div>
-  );
-}
 
 /* ---------- customer picker ---------- */
 function CustomerPicker({ onClose }: { onClose: () => void }) {
@@ -508,7 +474,6 @@ function Counter() {
     setShowCart(false);
     setReceipt(sale);
     qc.invalidateQueries({ queryKey: ['pos-variants'] });
-    qc.invalidateQueries({ queryKey: ['shift'] });
     qc.invalidateQueries({ queryKey: ['held'] });
     qc.invalidateQueries({ queryKey: ['dashboard'] });
   };
@@ -761,12 +726,5 @@ function ProductCard({ group, onAdd }: { group: ProductGroup; onAdd: (v: PosVari
 }
 
 export default function Sell() {
-  const shift = useQuery({
-    queryKey: ['shift'],
-    queryFn: async () => (await api.get<ShiftCurrent>('/shifts/current')).data,
-  });
-
-  if (shift.isLoading) return <p className="text-mauve">Loading...</p>;
-  if (!shift.data?.shift) return <OpenShift />;
   return <Counter />;
 }

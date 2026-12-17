@@ -25,7 +25,7 @@ class SaleService
      * applies discounts and points, records payments, reduces stock and updates the customer.
      * Everything happens in one transaction, so a bill is saved fully or not at all.
      */
-    public static function complete(User $user, Shift $shift, array $data, ?Carbon $at = null): Sale
+    public static function complete(User $user, ?Shift $shift, array $data, ?Carbon $at = null): Sale
     {
         return DB::transaction(function () use ($user, $shift, $data, $at) {
             $at = $at ?? now();
@@ -152,7 +152,7 @@ class SaleService
 
             $sale = Sale::create([
                 'invoice_no'    => $invoice,
-                'shift_id'      => $shift->id,
+                'shift_id'      => $shift?->id,
                 'user_id'       => $user->id,
                 'customer_id'   => $customer?->id,
                 'status'        => 'completed',

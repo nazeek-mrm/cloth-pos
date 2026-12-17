@@ -37,7 +37,6 @@ class ReturnController extends Controller
         ]);
 
         $shift = Shift::where('user_id', $request->user()->id)->where('status', 'open')->first();
-        abort_if(! $shift, 422, 'Please open your shift before processing a return.');
 
         $return = DB::transaction(function () use ($data, $request, $shift) {
             $sale = Sale::lockForUpdate()->findOrFail($data['sale_id']);
@@ -51,7 +50,7 @@ class ReturnController extends Controller
 
             $return = SaleReturn::create([
                 'sale_id'       => $sale->id,
-                'shift_id'      => $shift->id,
+                'shift_id'      => $shift?->id,
                 'user_id'       => $request->user()->id,
                 'refund_method' => $data['refund_method'],
                 'refund_total'  => 0,

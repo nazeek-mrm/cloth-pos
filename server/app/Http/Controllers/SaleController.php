@@ -10,12 +10,9 @@ use Illuminate\Http\Request;
 
 class SaleController extends Controller
 {
-    private function openShift(Request $request): Shift
+    private function currentShift(Request $request): ?Shift
     {
-        $shift = Shift::where('user_id', $request->user()->id)->where('status', 'open')->first();
-        abort_if(! $shift, 422, 'Please open your shift before selling.');
-
-        return $shift;
+        return Shift::where('user_id', $request->user()->id)->where('status', 'open')->first();
     }
 
     private function itemRules(): array
@@ -72,7 +69,7 @@ class SaleController extends Controller
             'payments.*.amount'  => 'required|integer|min:0',
         ]);
 
-        $sale = SaleService::complete($request->user(), $this->openShift($request), $data);
+        $sale = SaleService::complete($request->user(), $this->currentShift($request), $data);
 
         return response()->json($sale, 201);
     }
@@ -105,7 +102,7 @@ class SaleController extends Controller
     public function hold(Request $request)
     {
         $data = $request->validate($this->itemRules());
-        $shift = $this->openShift($request);
+        $shift = $this->currentShift($request);
 
         $variants = ProductVariant::whereIn('id', collect($data['items'])->pluck('variant_id'))->get()->keyBy('id');
 
@@ -117,7 +114,7 @@ class SaleController extends Controller
         }
 
         $sale = Sale::create([
-            'shift_id'    => $shift->id,
+            'shift_id'    => $shift?->id,
             'user_id'     => $request->user()->id,
             'customer_id' => $data['customer_id'] ?? null,
             'status'      => 'held',

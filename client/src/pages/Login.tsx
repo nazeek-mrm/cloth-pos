@@ -211,7 +211,7 @@ export default function Login() {
           <div className="mb-6">
             <div className="eyebrow mb-1">Staff Sign-In</div>
             <h2 className="font-serif text-3xl font-semibold text-wine">Welcome back</h2>
-            <p className="mt-1 text-sm text-mauve">Enter your credentials to open your shift.</p>
+            <p className="mt-1 text-sm text-mauve">Enter your credentials to access the counter.</p>
             <div className="rule mt-4"><span /></div>
           </div>
 
