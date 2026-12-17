@@ -1,19 +1,26 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------
+   Ken's Collection Storefront — design tokens
+   Palette:
+   • Deep Forest Green: #0E3326 (RGB: 14, 51, 38)
+   • Warm Off-White:    #EFEFEA (RGB: 239, 239, 234)
+   • Metallic Gold:     #C8984C (RGB: 200, 152, 76)
+---------------------------------------------------------------- */
 @theme {
-  --color-wine: #3B1E54;
-  --color-mauve: #8B6BAE;
-  --color-rose: #D4BEE4;
-  --color-cream: #FAF6F0;
-  --color-paper: #F4EFE8;
-  --color-gold: #B08D57;
-  --color-ink: #241236;
+  --color-wine: #0E3326;
+  --color-mauve: #4A665B;
+  --color-rose: #C9D1CA;
+  --color-cream: #F6F6F2;
+  --color-paper: #EFEFEA;
+  --color-gold: #C8984C;
+  --color-ink: #0B261C;
 
   --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
 
-  --shadow-card: 0 1px 2px rgb(59 30 84 / 0.05), 0 10px 28px -14px rgb(59 30 84 / 0.18);
-  --shadow-pop: 0 24px 60px -18px rgb(36 18 54 / 0.45);
+  --shadow-card: 0 1px 2px rgb(14 51 38 / 0.06), 0 10px 28px -14px rgb(14 51 38 / 0.18);
+  --shadow-pop: 0 24px 60px -18px rgb(11 38 28 / 0.45);
 }
 
 html {
@@ -23,7 +30,7 @@ html {
 
 body {
   background:
-    radial-gradient(1200px 460px at 50% -140px, rgb(212 190 228 / 0.42), transparent 72%),
+    radial-gradient(1200px 460px at 50% -140px, rgb(200 152 76 / 0.16), transparent 72%),
     var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
@@ -31,13 +38,13 @@ body {
 
 .num { font-variant-numeric: tabular-nums; }
 
-::selection { background: var(--color-rose); color: var(--color-wine); }
+::selection { background: rgb(200 152 76 / 0.3); color: var(--color-wine); }
 
 :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; border-radius: 6px; }
 
 .card {
   background: #fff;
-  border: 1px solid rgb(212 190 228 / 0.7);
+  border: 1px solid rgb(201 209 202 / 0.85);
   border-radius: 1rem;
   box-shadow: var(--shadow-card);
 }
@@ -60,9 +67,9 @@ body {
   content: "";
   height: 1px;
   flex: 1;
-  background: linear-gradient(90deg, transparent, rgb(176 141 87 / 0.55));
+  background: linear-gradient(90deg, transparent, rgb(200 152 76 / 0.65));
 }
-.rule::after { background: linear-gradient(270deg, transparent, rgb(176 141 87 / 0.55)); }
+.rule::after { background: linear-gradient(270deg, transparent, rgb(200 152 76 / 0.65)); }
 .rule > span { width: 6px; height: 6px; transform: rotate(45deg); background: currentColor; }
 
 @keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }

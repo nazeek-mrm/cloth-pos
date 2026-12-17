@@ -86,7 +86,7 @@ export default function TrackOrder() {
         <button
           type="submit"
           disabled={loading}
-          className="rounded-xl bg-wine px-5 py-2.5 text-sm font-semibold text-cream shadow-md transition hover:bg-[#4a2868] disabled:opacity-50"
+          className="rounded-xl bg-wine px-5 py-2.5 text-sm font-semibold text-cream shadow-md transition hover:bg-[#144735] disabled:opacity-50"
         >
           {loading ? 'Checking...' : 'Track'}
         </button>

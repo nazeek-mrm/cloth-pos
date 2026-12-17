@@ -140,7 +140,7 @@ export default function Checkout() {
                     name="payment"
                     checked={paymentMethod === 'cod'}
                     onChange={() => setPaymentMethod('cod')}
-                    className="accent-[#3B1E54]"
+                    className="accent-[#0E3326]"
                   />
                   <span className="font-serif text-base font-semibold text-wine">Cash on Delivery</span>
                 </div>
@@ -160,7 +160,7 @@ export default function Checkout() {
                     name="payment"
                     checked={paymentMethod === 'bank'}
                     onChange={() => setPaymentMethod('bank')}
-                    className="accent-[#3B1E54]"
+                    className="accent-[#0E3326]"
                   />
                   <span className="font-serif text-base font-semibold text-wine">Bank Transfer</span>
                 </div>
@@ -216,7 +216,7 @@ export default function Checkout() {
             <button
               type="submit"
               disabled={placeOrder.isPending}
-              className="mt-6 w-full rounded-xl bg-wine py-3.5 text-sm font-semibold text-cream shadow-md shadow-wine/25 transition hover:bg-[#4a2868] disabled:opacity-50"
+              className="mt-6 w-full rounded-xl bg-wine py-3.5 text-sm font-semibold text-cream shadow-md shadow-wine/25 transition hover:bg-[#144735] disabled:opacity-50"
             >
               {placeOrder.isPending ? 'Reserving Stock & Placing Order...' : 'Place Order'}
             </button>

@@ -149,7 +149,7 @@ export function BagDrawer({ shop }: { shop?: ShopInfo }) {
                 closeDrawer();
                 navigate('/checkout');
               }}
-              className="mt-4 w-full rounded-xl bg-wine py-3 text-sm font-semibold text-cream shadow-md shadow-wine/25 transition hover:bg-[#4a2868]"
+              className="mt-4 w-full rounded-xl bg-wine py-3 text-sm font-semibold text-cream shadow-md shadow-wine/25 transition hover:bg-[#144735]"
             >
               Proceed to Checkout
             </button>

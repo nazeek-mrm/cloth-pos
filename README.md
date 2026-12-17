@@ -1,6 +1,6 @@
 # Ken's Collection POS
 
-Point of Sale system for a clothing shop. React + Vite + TypeScript + Tailwind (`client`), Laravel 11 + Sanctum + Spatie Permission + MySQL (`server`). Currency LKR, no tax. Palette: `#3B1E54` `#9B7EBD` `#D4BEE4` `#EEEEEE`.
+Point of Sale & Online Storefront system for a clothing shop. React + Vite + TypeScript + Tailwind (`client` & `website`), Laravel 11 + Sanctum + Spatie Permission + MySQL (`server`). Currency LKR, no tax. Palette: `#0E3326` (Deep Forest Green), `#EFEFEA` (Warm Off-White), `#C8984C` (Metallic Gold).
 
 ## Requirements
 

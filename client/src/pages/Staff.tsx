@@ -50,7 +50,7 @@ function UserForm({ user, onClose }: { user: StaffUser | null; onClose: () => vo
         </div>
         {user && (
           <label className="flex items-center gap-2 text-sm text-wine">
-            <input type="checkbox" className="h-4 w-4 accent-[#3B1E54]" checked={f.is_active} onChange={(e) => setF({ ...f, is_active: e.target.checked })} />
+            <input type="checkbox" className="h-4 w-4 accent-[#0E3326]" checked={f.is_active} onChange={(e) => setF({ ...f, is_active: e.target.checked })} />
             Account is active
           </label>
         )}

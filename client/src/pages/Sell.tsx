@@ -617,7 +617,7 @@ function ProductCard({ group, onAdd }: { group: ProductGroup; onAdd: (v: PosVari
   return (
     <div className="group flex flex-col overflow-hidden card transition-all duration-200 hover:-translate-y-0.5 hover:border-wine/60 hover:shadow-lg">
       {/* Product Studio Image */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EEEEEE] p-2">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EFEFEA] p-2">
         {activeImage ? (
           <img
             key={activeImage}

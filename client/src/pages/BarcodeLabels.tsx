@@ -64,15 +64,15 @@ function printA4Labels(items: LabelEntry[]) {
   <style>
     @page { size: A4; margin: 10mm; }
     * { box-sizing: border-box; font-family: Arial, sans-serif; }
-    body { margin: 0; padding: 0; color: #1f122b; }
+    body { margin: 0; padding: 0; color: #0B261C; }
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }
-    .label { border: 1px dashed #9b7ebd; border-radius: 6px; padding: 8px 10px; text-align: center; page-break-inside: avoid; }
-    .shop { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #3b1e54; }
+    .label { border: 1px dashed #C8984C; border-radius: 6px; padding: 8px 10px; text-align: center; page-break-inside: avoid; }
+    .shop { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #0E3326; }
     .name { font-size: 12px; font-weight: 700; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .meta { font-size: 10px; color: #555; margin-top: 2px; }
-    .barcode { margin: 6px auto 2px; padding: 4px 6px; border: 1px solid #3b1e54; font-family: "Courier New", monospace; font-size: 13px; font-weight: 700; letter-spacing: 2px; }
+    .barcode { margin: 6px auto 2px; padding: 4px 6px; border: 1px solid #0E3326; font-family: "Courier New", monospace; font-size: 13px; font-weight: 700; letter-spacing: 2px; }
     .sku { font-size: 9px; color: #666; }
-    .price { font-size: 13px; font-weight: 800; color: #3b1e54; margin-top: 4px; }
+    .price { font-size: 13px; font-weight: 800; color: #0E3326; margin-top: 4px; }
   </style>
 </head>
 <body>

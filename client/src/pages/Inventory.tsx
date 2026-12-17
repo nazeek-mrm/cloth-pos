@@ -134,7 +134,7 @@ export default function Inventory() {
           <input className={`${inputCls} pl-9`} placeholder="Search name, SKU or barcode" value={search} onChange={(e) => setSearch(e.target.value)} />
         </div>
         <label className="flex items-center gap-2 text-sm text-wine">
-          <input type="checkbox" className="h-4 w-4 accent-[#3B1E54]" checked={low} onChange={(e) => { setLow(e.target.checked); setPage(1); }} />
+          <input type="checkbox" className="h-4 w-4 accent-[#0E3326]" checked={low} onChange={(e) => { setLow(e.target.checked); setPage(1); }} />
           Low stock only
         </label>
       </div>

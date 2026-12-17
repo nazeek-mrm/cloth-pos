@@ -172,14 +172,14 @@ export default function Login() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-[#241136] via-wine to-[#190B26] p-4 sm:p-8">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-[#071D15] via-wine to-[#0A261C] p-4 sm:p-8">
       {/* Subtle boutique glow & stitch grid */}
-      <div className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-mauve/25 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-28 -right-20 h-96 w-96 rounded-full bg-rose/20 blur-3xl" />
+      <div className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-gold/20 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-28 -right-20 h-96 w-96 rounded-full bg-gold/15 blur-3xl" />
 
-      <div className="relative z-10 grid w-full max-w-4xl overflow-hidden rounded-3xl border border-rose/25 bg-paper shadow-[0_28px_80px_-15px_rgba(0,0,0,0.55)] lg:min-h-[600px] lg:grid-cols-2">
+      <div className="relative z-10 grid w-full max-w-4xl overflow-hidden rounded-3xl border border-gold/35 bg-paper shadow-[0_28px_80px_-15px_rgba(0,0,0,0.55)] lg:min-h-[600px] lg:grid-cols-2">
         {/* Left Classify Brand Panel */}
-        <div className="relative hidden flex-col justify-between bg-gradient-to-b from-[#4A266A] to-[#2B1540] p-10 lg:p-12 text-cream lg:flex">
+        <div className="relative hidden flex-col justify-between bg-gradient-to-b from-[#144534] to-[#092219] p-10 lg:p-12 text-cream lg:flex">
           <div>
             <Logo light />
           </div>
@@ -303,7 +303,7 @@ export default function Login() {
 
             <button
               disabled={loading}
-              className="mt-2 w-full rounded-xl bg-wine py-3 text-sm font-semibold tracking-wide text-cream shadow-md shadow-wine/20 transition hover:bg-mauve disabled:opacity-60"
+              className="mt-2 w-full rounded-xl bg-wine py-3 text-sm font-semibold tracking-wide text-cream shadow-md shadow-wine/20 transition hover:bg-[#144735] disabled:opacity-60"
             >
               {loading ? 'Signing in...' : 'SIGN IN'}
             </button>

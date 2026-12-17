@@ -45,7 +45,7 @@ export function ProductCardView({ p }: { p: ProductCard }) {
           <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold">
             {p.category?.name ?? p.brand ?? 'Atelier'}
           </div>
-          <h3 className="mt-1 font-serif text-lg font-semibold leading-snug text-wine group-hover:text-[#4e286e]">
+          <h3 className="mt-1 font-serif text-lg font-semibold leading-snug text-wine group-hover:text-[#144735]">
             {p.name}
           </h3>
           {p.colors.length > 0 && (

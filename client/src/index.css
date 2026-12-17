@@ -2,30 +2,32 @@
 
 /* ---------------------------------------------------------------
    Ken's Collection POS — design tokens
-   Classical: serif headings, ivory paper, hairline borders, gold accents.
-   Modern: soft elevation, rounded corners, smooth motion, tabular numbers.
+   Palette:
+   • Deep Forest Green: #0E3326 (RGB: 14, 51, 38)
+   • Warm Off-White:    #EFEFEA (RGB: 239, 239, 234)
+   • Metallic Gold:     #C8984C (RGB: 200, 152, 76)
 ---------------------------------------------------------------- */
 @theme {
-  --color-wine: #3B1E54;      /* deep plum: primary */
-  --color-mauve: #8B6BAE;     /* muted violet: secondary text */
-  --color-rose: #D4BEE4;      /* lilac: borders and tints */
-  --color-cream: #FAF6F0;     /* soft ivory: fills and text on plum */
-  --color-paper: #F4EFE8;     /* warm page background */
-  --color-gold: #B08D57;      /* classical accent */
-  --color-ink: #241236;       /* body text */
+  --color-wine: #0E3326;      /* Deep Forest Green: primary brand */
+  --color-mauve: #4A665B;     /* Muted forest-sage: secondary text */
+  --color-rose: #C9D1CA;      /* Soft stone-sage: borders and subtle tints */
+  --color-cream: #F6F6F2;     /* Elevated off-white: fills & light text on green */
+  --color-paper: #EFEFEA;     /* Warm Off-White: main page canvas */
+  --color-gold: #C8984C;      /* Metallic Gold: classical accent */
+  --color-ink: #0B261C;       /* Deep forest ink: body copy */
 
   --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
 
-  --shadow-card: 0 1px 2px rgb(59 30 84 / 0.05), 0 8px 24px -12px rgb(59 30 84 / 0.18);
-  --shadow-pop: 0 20px 50px -16px rgb(36 18 54 / 0.45);
+  --shadow-card: 0 1px 2px rgb(14 51 38 / 0.06), 0 10px 26px -14px rgb(14 51 38 / 0.18);
+  --shadow-pop: 0 22px 54px -16px rgb(11 38 28 / 0.45);
 }
 
 html { -webkit-font-smoothing: antialiased; }
 
 body {
   background:
-    radial-gradient(1200px 420px at 50% -120px, rgb(212 190 228 / 0.45), transparent 70%),
+    radial-gradient(1200px 420px at 50% -130px, rgb(200 152 76 / 0.16), transparent 70%),
     var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
@@ -35,7 +37,7 @@ body {
 /* Money and quantities line up in columns */
 table, .num { font-variant-numeric: tabular-nums; }
 
-::selection { background: var(--color-rose); color: var(--color-wine); }
+::selection { background: rgb(200 152 76 / 0.3); color: var(--color-wine); }
 
 /* Keyboard focus is always visible */
 :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; border-radius: 6px; }
@@ -43,7 +45,7 @@ table, .num { font-variant-numeric: tabular-nums; }
 /* ---------- Reusable surfaces ---------- */
 .card {
   background: #fff;
-  border: 1px solid rgb(212 190 228 / 0.7);
+  border: 1px solid rgb(201 209 202 / 0.85);
   border-radius: 1rem;
   box-shadow: var(--shadow-card);
 }
@@ -56,7 +58,7 @@ table, .num { font-variant-numeric: tabular-nums; }
   color: var(--color-gold);
 }
 
-/* Thin classical rule with a small diamond in the middle */
+/* Thin classical rule with a metallic gold diamond in the middle */
 .rule {
   display: flex;
   align-items: center;
@@ -67,9 +69,9 @@ table, .num { font-variant-numeric: tabular-nums; }
   content: "";
   height: 1px;
   flex: 1;
-  background: linear-gradient(90deg, transparent, rgb(176 141 87 / 0.55));
+  background: linear-gradient(90deg, transparent, rgb(200 152 76 / 0.65));
 }
-.rule::after { background: linear-gradient(270deg, transparent, rgb(176 141 87 / 0.55)); }
+.rule::after { background: linear-gradient(270deg, transparent, rgb(200 152 76 / 0.65)); }
 .rule > span { width: 6px; height: 6px; transform: rotate(45deg); background: currentColor; }
 
 /* ---------- Motion ---------- */
@@ -80,10 +82,10 @@ table, .num { font-variant-numeric: tabular-nums; }
 .page-enter { animation: fade-up 0.35s ease-out both; }
 .pop-in { animation: pop-in 0.22s ease-out both; }
 
-.skeleton { position: relative; overflow: hidden; background: rgb(212 190 228 / 0.35); border-radius: 0.5rem; }
+.skeleton { position: relative; overflow: hidden; background: rgb(14 51 38 / 0.1); border-radius: 0.5rem; }
 .skeleton::after {
   content: ""; position: absolute; inset: 0; transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.6), transparent);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.65), transparent);
   animation: shimmer 1.4s infinite;
 }
 
@@ -92,11 +94,11 @@ table, .num { font-variant-numeric: tabular-nums; }
 }
 
 /* Modern slim scrollbar */
-* { scrollbar-width: thin; scrollbar-color: #D4BEE4 transparent; }
+* { scrollbar-width: thin; scrollbar-color: #C9D1CA transparent; }
 *::-webkit-scrollbar { width: 6px; height: 6px; }
 *::-webkit-scrollbar-track { background: transparent; }
-*::-webkit-scrollbar-thumb { background-color: #D4BEE4; border-radius: 9999px; }
-*::-webkit-scrollbar-thumb:hover { background-color: #8B6BAE; }
+*::-webkit-scrollbar-thumb { background-color: #C9D1CA; border-radius: 9999px; }
+*::-webkit-scrollbar-thumb:hover { background-color: #C8984C; }
 *::-webkit-scrollbar-button { display: none; }
 
 /* Print only the receipt (80 mm thermal paper) */

@@ -33,8 +33,8 @@ export function StoreLayout() {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
           <Link to="/" className="flex items-center gap-3">
             <svg viewBox="0 0 48 48" className="h-10 w-10" aria-hidden="true">
-              <circle cx="24" cy="24" r="23" fill="#FAF6F0" stroke="#B08D57" strokeWidth="1.6" />
-              <g fill="none" stroke="#3B1E54" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="24" cy="24" r="23" fill="#EFEFEA" stroke="#C8984C" strokeWidth="1.8" />
+              <g fill="none" stroke="#0E3326" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M24 14a3.5 3.5 0 1 1 3.5 3.5c-2 .6-3.5 1.6-3.5 3.5v2" />
                 <path d="M24 23 9 33h30z" />
               </g>

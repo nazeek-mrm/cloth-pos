@@ -19,9 +19,9 @@ export default function Home() {
   return (
     <div className="page-enter space-y-14">
       {/* Modern-Classical Hero */}
-      <section className="relative overflow-hidden rounded-3xl border border-gold/40 bg-gradient-to-br from-[#2B1540] via-wine to-[#1E0E2F] px-6 py-14 text-center text-cream shadow-2xl sm:px-14 sm:py-20">
-        <div className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-mauve/25 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -right-16 h-72 w-72 rounded-full bg-gold/20 blur-3xl" />
+      <section className="relative overflow-hidden rounded-3xl border border-gold/45 bg-gradient-to-br from-[#092219] via-wine to-[#144534] px-6 py-14 text-center text-cream shadow-2xl sm:px-14 sm:py-20">
+        <div className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-gold/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -right-16 h-72 w-72 rounded-full bg-gold/15 blur-3xl" />
 
         <div className="relative mx-auto max-w-2xl">
           <div className="text-xs font-semibold uppercase tracking-[0.28em] text-gold">

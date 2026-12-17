@@ -126,7 +126,7 @@ export default function Layout() {
   return (
     <div className="min-h-screen bg-paper">
       {/* Modern Sticky Top Navigation Bar */}
-      <header className="sticky top-0 z-40 border-b border-gold/30 bg-white/80 shadow-[0_8px_24px_-18px_rgb(59_30_84/0.45)] backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-gold/35 bg-white/85 shadow-[0_8px_24px_-18px_rgb(14_51_38/0.45)] backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
           {/* Brand + Mobile Trigger */}
           <div className="flex items-center gap-3">

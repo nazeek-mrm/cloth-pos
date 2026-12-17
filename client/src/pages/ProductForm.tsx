@@ -214,11 +214,11 @@ export default function ProductForm() {
           <div className="flex items-end">
             <label className="flex flex-col gap-1 pb-2 text-sm text-wine">
               <span className="flex items-center gap-2">
-                <input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} className="h-4 w-4 accent-[#3B1E54]" />
+                <input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} className="h-4 w-4 accent-[#0E3326]" />
                 Active (can be sold)
               </span>
               <span className="flex items-center gap-2">
-                <input type="checkbox" checked={online} onChange={(e) => setOnline(e.target.checked)} className="h-4 w-4 accent-[#3B1E54]" />
+                <input type="checkbox" checked={online} onChange={(e) => setOnline(e.target.checked)} className="h-4 w-4 accent-[#0E3326]" />
                 Show on the website
               </span>
             </label>

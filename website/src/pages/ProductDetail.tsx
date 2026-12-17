@@ -198,7 +198,7 @@ export default function ProductDetail() {
                   qty
                 );
               }}
-              className="flex-1 rounded-xl bg-wine px-6 py-3 text-sm font-semibold text-cream shadow-md shadow-wine/25 transition hover:bg-[#4a2868] disabled:opacity-50"
+              className="flex-1 rounded-xl bg-wine px-6 py-3 text-sm font-semibold text-cream shadow-md shadow-wine/25 transition hover:bg-[#144735] disabled:opacity-50"
             >
               {available > 0 ? 'Add to Shopping Bag' : 'Sold Out'}
             </button>

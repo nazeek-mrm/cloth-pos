@@ -57,7 +57,7 @@ function ReturnForm({ sale, onDone, onBack }: { sale: SaleDetail; onDone: () => 
               {left > 0 ? (
                 <div className="flex items-center gap-3">
                   <label className="flex items-center gap-1 text-xs text-mauve">
-                    <input type="checkbox" className="accent-[#3B1E54]" checked={restock[i.id] ?? true} onChange={(e) => setRestock({ ...restock, [i.id]: e.target.checked })} />
+                    <input type="checkbox" className="accent-[#0E3326]" checked={restock[i.id] ?? true} onChange={(e) => setRestock({ ...restock, [i.id]: e.target.checked })} />
                     Restock
                   </label>
                   <select className="rounded-lg border border-rose bg-white px-2 py-1.5 text-sm" value={qty[i.id] ?? 0} onChange={(e) => setQty({ ...qty, [i.id]: Number(e.target.value) })}>
