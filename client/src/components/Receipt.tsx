@@ -56,14 +56,39 @@ export function Receipt({ sale }: { sale: SaleDetail }) {
       <div className="flex justify-between text-sm font-bold"><span>TOTAL</span><span>{formatLKR(sale.total)}</span></div>
 
       <div className="my-2 border-t border-dashed border-black" />
-      {sale.payments.map((p) => (
-        <div key={p.id} className="flex justify-between">
-          <span className="capitalize">{p.method}</span>
-          <span>{formatLKR(p.amount)}</span>
-        </div>
-      ))}
-      {sale.change_due > 0 && (
-        <div className="flex justify-between"><span>Change</span><span>{formatLKR(sale.change_due)}</span></div>
+      {sale.payments.length === 1 && sale.payments[0].method === 'cash' ? (
+        <>
+          <div className="flex justify-between"><span>Payment</span><span>Cash</span></div>
+          <div className="flex justify-between"><span>Received Cash</span><span>{formatLKR(sale.paid)}</span></div>
+          <div className="flex justify-between"><span>Product Cash</span><span>{formatLKR(sale.total)}</span></div>
+          <div className="flex justify-between font-bold">
+            <span>Balance</span>
+            <span>{sale.change_due === 0 ? 'LKR 0.00' : formatLKR(sale.change_due)}</span>
+          </div>
+        </>
+      ) : sale.payments.length === 1 ? (
+        <>
+          <div className="flex justify-between">
+            <span>Payment</span>
+            <span className="capitalize">{sale.payments[0].method}</span>
+          </div>
+          <div className="flex justify-between"><span>Received</span><span>{formatLKR(sale.paid)}</span></div>
+          <div className="flex justify-between"><span>Balance</span><span>LKR 0.00</span></div>
+        </>
+      ) : (
+        <>
+          {sale.payments.map((p) => (
+            <div key={p.id} className="flex justify-between">
+              <span className="capitalize">{p.method}</span>
+              <span>{formatLKR(p.method === 'cash' ? p.amount + sale.change_due : p.amount)}</span>
+            </div>
+          ))}
+          <div className="flex justify-between"><span>Received</span><span>{formatLKR(sale.paid)}</span></div>
+          <div className="flex justify-between font-bold">
+            <span>Balance</span>
+            <span>{sale.change_due === 0 ? 'LKR 0.00' : formatLKR(sale.change_due)}</span>
+          </div>
+        </>
       )}
 
       <div className="my-2 border-t border-dashed border-black" />
