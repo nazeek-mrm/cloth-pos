@@ -4,6 +4,7 @@ import { api, errMsg } from '../lib/api';
 import type { Named } from '../lib/types';
 import { btnPrimary, inputCls } from '../lib/ui';
 import { Icon } from '../components/Icon';
+import { PageHeader } from '../components/ui';
 
 function Panel({ title, endpoint, noun }: { title: string; endpoint: 'categories' | 'brands'; noun: string }) {
   const qc = useQueryClient();
@@ -134,10 +135,13 @@ function Panel({ title, endpoint, noun }: { title: string; endpoint: 'categories
 export default function Catalog() {
   return (
     <div>
-      <h1 className="font-serif text-2xl font-semibold text-wine sm:text-3xl">Categories &amp; Brands</h1>
-      <p className="mt-1 text-mauve">Organise your products so they are easy to find at the counter.</p>
+      <PageHeader
+        eyebrow="Catalogue"
+        title="Categories & Brands"
+        subtitle="Organise your garments so they are effortless to find at the counter and online."
+      />
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         <Panel title="Categories" endpoint="categories" noun="category" />
         <Panel title="Brands" endpoint="brands" noun="brand" />
       </div>

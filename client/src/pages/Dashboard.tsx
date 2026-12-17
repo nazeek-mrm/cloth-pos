@@ -11,6 +11,7 @@ interface DashboardData {
   week: { date: string; total: number }[];
   recent: { id: number; invoice_no: string; total: number; completed_at: string; user?: { name: string } }[];
   low_stock_count?: number;
+  pending_orders?: number;
   low_stock?: { id: number; name: string; size: string | null; color: string | null; stock: number }[];
 }
 
@@ -32,6 +33,19 @@ export default function Dashboard() {
         title={`${greeting()}, ${user?.name?.split(' ')[0] ?? ''}`}
         subtitle={staff ? 'Here is how the shop is doing today.' : 'Here are your sales for today.'}
       />
+
+      {staff && (data?.pending_orders ?? 0) > 0 && (
+        <div className="card mb-5 flex flex-wrap items-center justify-between gap-3 border-gold/50 bg-cream p-4">
+          <div className="text-sm text-wine">
+            <Badge tone="warn">Website</Badge>{' '}
+            <b className="ml-1.5 font-semibold">{data?.pending_orders} new online order{data?.pending_orders === 1 ? '' : 's'}</b>{' '}
+            waiting for confirmation (stock is already reserved).
+          </div>
+          <Link to="/orders" className="text-sm font-semibold text-wine underline decoration-gold decoration-2 underline-offset-4">
+            Open online orders
+          </Link>
+        </div>
+      )}
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard icon="chart" label="Today's sales" value={formatLKR(data?.today.sales ?? 0)} />

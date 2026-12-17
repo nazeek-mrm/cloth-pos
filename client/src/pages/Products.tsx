@@ -4,8 +4,9 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { api } from '../lib/api';
 import { formatLKR } from '../lib/money';
 import type { Named, Paginated, Product } from '../lib/types';
-import { btnOutline, btnPrimary, inputCls } from '../lib/ui';
+import { btnPrimary, inputCls } from '../lib/ui';
 import { Icon } from '../components/Icon';
+import { Badge, EmptyState, PageHeader, Pager } from '../components/ui';
 
 function priceRange(p: Product) {
   if (p.variants.length === 0) return '-';
@@ -50,15 +51,16 @@ export default function Products() {
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="font-serif text-2xl font-semibold text-wine sm:text-3xl">Products</h1>
-          <p className="mt-1 text-mauve">{result ? `${result.total} products` : 'Loading...'}</p>
-        </div>
-        <Link to="/products/new" className={btnPrimary}>
-          <Icon name="plus" className="h-4 w-4" /> Add product
-        </Link>
-      </div>
+      <PageHeader
+        eyebrow="Catalogue"
+        title="Products"
+        subtitle={result ? `${result.total} garments in catalogue` : 'Loading...'}
+        action={
+          <Link to="/products/new" className={btnPrimary}>
+            <Icon name="plus" className="h-4 w-4" /> Add product
+          </Link>
+        }
+      />
 
       <div className="mt-5 grid gap-3 sm:grid-cols-[1fr_220px]">
         <div className="relative">
@@ -91,8 +93,8 @@ export default function Products() {
 
       <div className="mt-5 space-y-3">
         {result?.data.length === 0 && (
-          <div className="rounded-xl border border-dashed border-rose bg-white p-8 text-center text-mauve">
-            No products found.
+          <div className="card">
+            <EmptyState icon="box" title="No products found" text="Try another search or add a new garment." />
           </div>
         )}
 
@@ -100,7 +102,7 @@ export default function Products() {
           <Link
             key={p.id}
             to={`/products/${p.id}`}
-            className="flex flex-col gap-2 card p-4 transition hover:border-wine sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-2 card p-4 transition hover:-translate-y-px hover:border-wine/60 sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="min-w-0">
               <div className="truncate font-serif text-lg font-semibold text-wine">{p.name}</div>
@@ -109,33 +111,16 @@ export default function Products() {
                 {p.brand ? ` · ${p.brand.name}` : ''} · {p.variants.length} variant{p.variants.length === 1 ? '' : 's'}
               </div>
             </div>
-            <div className="flex items-center gap-3 sm:text-right">
-              <div className="font-medium text-wine">{priceRange(p)}</div>
-              <span
-                className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                  p.is_active ? 'bg-cream text-wine' : 'bg-neutral-200 text-neutral-600'
-                }`}
-              >
-                {p.is_active ? 'Active' : 'Hidden'}
-              </span>
+            <div className="flex flex-wrap items-center gap-2.5 sm:text-right">
+              <div className="num font-serif text-base font-semibold text-wine">{priceRange(p)}</div>
+              {p.is_online !== false && <Badge tone="warn">Website</Badge>}
+              <Badge tone={p.is_active ? 'ok' : 'muted'}>{p.is_active ? 'Active' : 'Hidden'}</Badge>
             </div>
           </Link>
         ))}
       </div>
 
-      {result && result.last_page > 1 && (
-        <div className="mt-6 flex items-center justify-center gap-3">
-          <button className={btnOutline} disabled={page <= 1} onClick={() => setPage(page - 1)}>
-            Previous
-          </button>
-          <span className="text-sm text-mauve">
-            Page {result.current_page} of {result.last_page}
-          </span>
-          <button className={btnOutline} disabled={page >= result.last_page} onClick={() => setPage(page + 1)}>
-            Next
-          </button>
-        </div>
-      )}
+      <Pager page={page} last={result?.last_page ?? 1} onPage={setPage} />
     </div>
   );
 }

@@ -15,6 +15,7 @@ interface StockRow {
   color: string | null;
   reorder_level: number;
   stock: number;
+  reserved?: number;
   product?: { name: string };
 }
 
@@ -141,10 +142,10 @@ export default function Inventory() {
       <div className="mt-4 overflow-x-auto card">
         <table className="w-full min-w-[640px]">
           <thead className="border-b border-rose/50 bg-cream/50">
-            <tr><th className={th}>Product</th><th className={th}>Variant</th><th className={th}>SKU</th><th className={th}>Stock</th><th className={th}></th></tr>
+            <tr><th className={th}>Product</th><th className={th}>Variant</th><th className={th}>SKU</th><th className={th}>Stock</th><th className={th}>Online reserved</th><th className={th}></th></tr>
           </thead>
           <tbody className="divide-y divide-rose/30">
-            {list.data?.data.length === 0 && <tr><td className={`${td} text-center text-mauve`} colSpan={5}>Nothing found.</td></tr>}
+            {list.data?.data.length === 0 && <tr><td className={`${td} text-center text-mauve`} colSpan={6}>Nothing found.</td></tr>}
             {list.data?.data.map((r) => (
               <tr key={r.id}>
                 <td className={`${td} font-medium text-wine`}>{r.product?.name}</td>
@@ -152,6 +153,9 @@ export default function Inventory() {
                 <td className={`${td} text-mauve`}>{r.sku}</td>
                 <td className={td}>
                   {r.stock <= 0 ? <Badge tone="bad">Out</Badge> : r.stock <= r.reorder_level ? <Badge tone="warn">{r.stock} low</Badge> : <Badge tone="ok">{r.stock}</Badge>}
+                </td>
+                <td className={`${td} num text-mauve`}>
+                  {r.reserved ? <Badge tone="warn">{r.reserved} on website orders</Badge> : '\u2014'}
                 </td>
                 <td className={`${td} text-right`}>
                   <div className="flex justify-end gap-2">

@@ -35,6 +35,7 @@ export default function ProductForm() {
   const [description, setDescription] = useState('');
   const [imageUrl, setImageUrl] = useState('');
   const [active, setActive] = useState(true);
+  const [online, setOnline] = useState(true);
   const [variants, setVariants] = useState<VForm[]>([blank()]);
   const [error, setError] = useState('');
 
@@ -67,6 +68,7 @@ export default function ProductForm() {
     setDescription(p.description ?? '');
     setImageUrl(p.image_url ?? '');
     setActive(p.is_active);
+      setOnline(p.is_online ?? true);
     setVariants(
       p.variants.map((v) => ({
         id: v.id,
@@ -90,6 +92,7 @@ export default function ProductForm() {
         description: description.trim() || null,
         image_url: imageUrl.trim() || null,
         is_active: active,
+      is_online: online,
         variants: variants.map((v) => ({
           id: v.id,
           size: v.size.trim() || null,
@@ -209,9 +212,15 @@ export default function ProductForm() {
             </select>
           </div>
           <div className="flex items-end">
-            <label className="flex items-center gap-2 pb-2 text-sm text-wine">
-              <input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} className="h-4 w-4 accent-[#3B1E54]" />
-              Active (can be sold)
+            <label className="flex flex-col gap-1 pb-2 text-sm text-wine">
+              <span className="flex items-center gap-2">
+                <input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} className="h-4 w-4 accent-[#3B1E54]" />
+                Active (can be sold)
+              </span>
+              <span className="flex items-center gap-2">
+                <input type="checkbox" checked={online} onChange={(e) => setOnline(e.target.checked)} className="h-4 w-4 accent-[#3B1E54]" />
+                Show on the website
+              </span>
             </label>
           </div>
           <div className="md:col-span-3">

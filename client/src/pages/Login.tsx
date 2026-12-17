@@ -185,11 +185,14 @@ export default function Login() {
           </div>
 
           <div className="my-8">
+            <div className="mb-3 text-[11px] font-semibold uppercase tracking-[0.26em] text-gold">
+              Boutique Atelier &amp; Retail Suite
+            </div>
             <h1 className="font-serif text-3xl font-semibold leading-snug text-cream">
               Style made simple,<br />checkout made fast.
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-rose/90">
-              Scan clothes, print bills, and track your stock easily every day.
+              Scan clothes, print bills, and keep counter &amp; online stock in perfect harmony.
             </p>
           </div>
 
@@ -206,8 +209,10 @@ export default function Login() {
           </div>
 
           <div className="mb-6">
+            <div className="eyebrow mb-1">Staff Sign-In</div>
             <h2 className="font-serif text-3xl font-semibold text-wine">Welcome back</h2>
             <p className="mt-1 text-sm text-mauve">Enter your credentials to open your shift.</p>
+            <div className="rule mt-4"><span /></div>
           </div>
 
           {notice && (

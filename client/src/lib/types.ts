@@ -22,6 +22,8 @@ export interface Product {
   description: string | null;
   image_url?: string | null;
   is_active: boolean;
+  is_online?: boolean;
+  slug?: string | null;
   category_id: number;
   brand_id: number | null;
   category?: { id: number; name: string };

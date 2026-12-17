@@ -20,6 +20,7 @@ const Reports = lazy(() => import('./pages/Reports'));
 const Staff = lazy(() => import('./pages/Staff'));
 const AuditLogs = lazy(() => import('./pages/AuditLogs'));
 const BarcodeLabels = lazy(() => import('./pages/BarcodeLabels'));
+const OnlineOrders = lazy(() => import('./pages/OnlineOrders'));
 
 const staff: Role[] = ['admin', 'manager'];
 
@@ -35,6 +36,7 @@ const pages: Record<string, ReactNode> = {
   '/sell': <Sell />,
   '/shift': <Shift />,
   '/bills': <Bills />,
+  '/orders': <OnlineOrders />,
   '/customers': <Customers />,
   '/products': <Products />,
   '/catalog': <Catalog />,

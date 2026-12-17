@@ -42,3 +42,20 @@ customers | shifts | sales, sale_items, payments | sale_returns, sale_return_ite
 - Exchange = return the old item, then sell the new one as a normal bill.
 - Profit in reports = sales - cost of goods sold. Returns are shown as a separate column.
 - Single shop, single currency, no tax (as agreed).
+
+## Website Integration (Same Database & Shared Stock)
+The online storefront talks to this exact Laravel API (`CORS_ALLOWED_ORIGINS` in `server/.env`) and never maintains a separate database:
+- **Shared stock rule:**
+  - `stock_on_hand` = `SUM(stock_movements.qty)`
+  - `reserved` = `SUM(order_items.qty)` across active website orders (`pending`, `confirmed`, `packed`, `shipped`)
+  - `available` = `MAX(0, stock_on_hand - reserved)` — enforced at both the POS counter and online checkout with row-level `lockForUpdate()`.
+- **Public Storefront Endpoints (no login, rate-limited):**
+  - `GET /api/shop/info` — public shop details, delivery fee, free-shipping threshold, bank transfer details (no staff secrets).
+  - `GET /api/shop/categories` — categories with active online products.
+  - `GET /api/shop/products` — paginated online catalogue (`search`, `category_id`, `sort=newest|price_asc|price_desc|name`), hiding cost prices.
+  - `GET /api/shop/products/{slug}` — full product detail with active variants and `available` stock counts.
+  - `POST /api/shop/orders` — places a `cod` or `bank` order (`WEB-YYYYMMDD-NNNN`), auto-links/creates customer by phone, and reserves stock.
+  - `GET /api/shop/orders/{orderNo}?phone=...` — customer order tracking (requires matching phone).
+- **POS Order Fulfilment (`admin` & `manager`):**
+  - Managed in `/orders` (`GET /api/orders`, `GET /api/orders/{order}`, `POST /api/orders/{order}/paid`, `POST /api/orders/{order}/status`).
+  - Completing an order converts it into a standard `sales` record (`channel = 'online'`), writes negative `stock_movements` lines, releases the reservation, and awards loyalty points so reports and inventory remain unified.

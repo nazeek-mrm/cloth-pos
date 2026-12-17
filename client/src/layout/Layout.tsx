@@ -20,6 +20,7 @@ export const navItems: NavItem[] = [
   { to: '/sell', label: 'Sell', icon: 'cart', roles: all, group: 'primary' },
   { to: '/shift', label: 'Shift', icon: 'clock', roles: all, group: 'primary' },
   { to: '/bills', label: 'Bills & Returns', icon: 'receipt', roles: all, group: 'primary' },
+  { to: '/orders', label: 'Online Orders', icon: 'globe', roles: staff, group: 'primary' },
   { to: '/customers', label: 'Customers', icon: 'users', roles: all, group: 'primary' },
   { to: '/products', label: 'Products', icon: 'box', roles: staff, group: 'catalog' },
   { to: '/catalog', label: 'Catalog', icon: 'tag', roles: staff, group: 'catalog' },
