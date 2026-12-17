@@ -177,24 +177,21 @@ function PayModal({ onClose, onDone }: { onClose: () => void; onDone: (s: SaleDe
   const cart = useCart();
   const t = cartTotals(cart);
   const [mode, setMode] = useState<PayMode>('cash');
-  const [cash, setCash] = useState(centsToLKR(t.total));
+  const [cash, setCash] = useState('');
   const [error, setError] = useState('');
 
+  const receivedCash = mode === 'card' ? t.total : lkrToCents(cash);
   const payments =
     mode === 'card'
       ? [{ method: 'card', amount: t.total }]
-      : [{ method: 'cash', amount: lkrToCents(cash) }];
+      : [{ method: 'cash', amount: receivedCash }];
 
-  const tendered = payments.reduce((sum, p) => sum + p.amount, 0);
-  const change = Math.max(0, tendered - t.total);
-  const short = Math.max(0, t.total - tendered);
+  const balance = Math.max(0, receivedCash - t.total);
+  const short = Math.max(0, t.total - receivedCash);
 
   const selectMode = (next: PayMode) => {
     setMode(next);
     setError('');
-    if (next === 'cash') {
-      setCash(centsToLKR(t.total));
-    }
   };
 
   const pay = useMutation({
@@ -248,7 +245,7 @@ function PayModal({ onClose, onDone }: { onClose: () => void; onDone: (s: SaleDe
       {mode === 'cash' ? (
         <div className="mt-4 space-y-3">
           <div>
-            <label className={labelCls}>Cash received (LKR)</label>
+            <label className={labelCls}>Received cash (LKR)</label>
             <div className="flex gap-2">
               <div className="relative flex-1">
                 <input
@@ -257,6 +254,7 @@ function PayModal({ onClose, onDone }: { onClose: () => void; onDone: (s: SaleDe
                   placeholder="0.00"
                   value={cash}
                   onChange={(e) => setCash(e.target.value)}
+                  autoFocus
                 />
                 {cash && (
                   <button
@@ -275,9 +273,21 @@ function PayModal({ onClose, onDone }: { onClose: () => void; onDone: (s: SaleDe
             </div>
           </div>
 
-          <div className="flex justify-between rounded-xl border border-rose/60 bg-white px-4 py-3 text-sm">
-            <span className="text-mauve">{short > 0 ? 'Still due' : 'Change to return'}</span>
-            <span className="num font-semibold text-wine">{formatLKR(short > 0 ? short : change)}</span>
+          <div className="divide-y divide-rose/40 rounded-xl border border-rose/60 bg-white px-4 py-1 text-sm">
+            <div className="flex items-center justify-between py-2.5">
+              <span className="text-mauve">Received Cash</span>
+              <span className="num font-medium text-wine">{formatLKR(receivedCash)}</span>
+            </div>
+            <div className="flex items-center justify-between py-2.5">
+              <span className="text-mauve">Product Cash</span>
+              <span className="num font-medium text-wine">{formatLKR(t.total)}</span>
+            </div>
+            <div className="flex items-center justify-between py-2.5">
+              <span className="font-semibold text-wine">Balance</span>
+              <span className="num text-base font-bold text-wine">
+                {balance === 0 ? 'LKR 0.00' : formatLKR(balance)}
+              </span>
+            </div>
           </div>
         </div>
       ) : (
