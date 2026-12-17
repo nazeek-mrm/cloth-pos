@@ -1,0 +1,37 @@
+# Ken's Collection POS
+
+Point of Sale system for a clothing shop. React + Vite + TypeScript + Tailwind (`client`), Laravel 11 + Sanctum + Spatie Permission + MySQL (`server`). Currency LKR, no tax. Palette: `#3B1E54` `#9B7EBD` `#D4BEE4` `#EEEEEE`.
+
+## Requirements
+
+PHP 8.2+, Composer, Node 18+, XAMPP (MySQL running).
+
+## First-Time Setup
+
+1. Create an empty MySQL database named `cloth_pos` and configure `server/.env`.
+2. Install dependencies, migrate, and seed:
+   ```powershell
+   cd server
+   composer install
+   php artisan key:generate
+   php artisan migrate
+   php artisan db:seed
+   ```
+3. Install frontend dependencies:
+   ```powershell
+   cd client
+   npm install
+   ```
+
+## Run (two terminals)
+
+```powershell
+cd server && php artisan serve   # http://127.0.0.1:8000
+cd client && npm run dev         # http://localhost:5173
+```
+
+## Folders
+
+- `client/` — React + TypeScript + Tailwind frontend
+- `server/` — Laravel 11 REST API backend
+- `docs/` — Architecture notes and manual test checklist

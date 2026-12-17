@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-wine: #3B1E54;
+  --color-mauve: #9B7EBD;
+  --color-rose: #D4BEE4;
+  --color-cream: #EEEEEE;
+  --color-paper: #EEEEEE;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-paper);
+  color: #241236;
+  font-family: var(--font-sans);
+}
+
+/* Modern slim scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #D4BEE4 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #D4BEE4;
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #9B7EBD;
+}
+
+*::-webkit-scrollbar-button {
+  display: none;
+}
+
+/* Print only the receipt (80 mm thermal paper) */
+@media print {
+  @page { size: 80mm auto; margin: 0; }
+  body * { visibility: hidden; }
+  #receipt, #receipt * { visibility: visible; }
+  #receipt { position: fixed; left: 0; top: 0; width: 80mm; padding: 4mm; background: #fff; }
+}
