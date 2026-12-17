@@ -22,7 +22,7 @@ function OpenShift() {
   });
 
   return (
-    <div className="mx-auto mt-10 max-w-md rounded-xl border border-rose/60 bg-white p-6 shadow-sm">
+    <div className="mx-auto mt-10 max-w-md card p-6">
       <h1 className="font-serif text-2xl font-semibold text-wine">Open your shift</h1>
       <p className="mt-1 text-sm text-mauve">Count the cash in the drawer and enter it to start selling.</p>
       <form
@@ -268,7 +268,7 @@ function CartPanel(props: {
   const c = cart.customer;
 
   return (
-    <div className="flex flex-col rounded-xl border border-rose/60 bg-white shadow-sm">
+    <div className="flex flex-col card">
       <div className="flex items-center justify-between border-b border-rose/50 px-4 py-3">
         <h2 className="font-serif text-xl font-semibold text-wine">Cart ({t.count})</h2>
         <div className="flex gap-1">
@@ -615,7 +615,7 @@ function ProductCard({ group, onAdd }: { group: ProductGroup; onAdd: (v: PosVari
   const priceText = minPrice === maxPrice ? formatLKR(minPrice) : `${formatLKR(minPrice)} – ${formatLKR(maxPrice)}`;
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-2xl border border-rose/60 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-wine/60 hover:shadow-lg">
+    <div className="group flex flex-col overflow-hidden card transition-all duration-200 hover:-translate-y-0.5 hover:border-wine/60 hover:shadow-lg">
       {/* Product Studio Image */}
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EEEEEE] p-2">
         {activeImage ? (

@@ -125,7 +125,7 @@ export default function Customers() {
         <input className={`${inputCls} pl-9`} placeholder="Search name or phone" value={search} onChange={(e) => setSearch(e.target.value)} />
       </div>
 
-      <div className="mt-4 overflow-x-auto rounded-xl border border-rose/60 bg-white">
+      <div className="mt-4 overflow-x-auto card">
         <table className="w-full min-w-[480px]">
           <thead className="border-b border-rose/50 bg-cream/50"><tr><th className={th}>Name</th><th className={th}>Phone</th><th className={th}>Email</th></tr></thead>
           <tbody className="divide-y divide-rose/30">

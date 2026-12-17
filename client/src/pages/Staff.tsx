@@ -75,7 +75,7 @@ function Users() {
       <div className="mb-3 flex justify-end">
         <button className={btnPrimary} onClick={() => setForm('new')}><Icon name="plus" className="h-4 w-4" /> Add staff</button>
       </div>
-      <div className="overflow-x-auto rounded-xl border border-rose/60 bg-white">
+      <div className="overflow-x-auto card">
         <table className="w-full min-w-[520px]">
           <thead className="border-b border-rose/50 bg-cream/50"><tr><th className={th}>Name</th><th className={th}>Email</th><th className={th}>Role</th><th className={th}>Status</th><th className={th}></th></tr></thead>
           <tbody className="divide-y divide-rose/30">
@@ -127,7 +127,7 @@ function Audit() {
         <input type="date" className={inputCls} value={from} onChange={(e) => { setFrom(e.target.value); setPage(1); }} />
         <input type="date" className={inputCls} value={to} onChange={(e) => { setTo(e.target.value); setPage(1); }} />
       </div>
-      <div className="mt-4 overflow-x-auto rounded-xl border border-rose/60 bg-white">
+      <div className="mt-4 overflow-x-auto card">
         <table className="w-full min-w-[640px]">
           <thead className="border-b border-rose/50 bg-cream/50"><tr><th className={th}>When</th><th className={th}>Who</th><th className={th}>Action</th><th className={th}>Details</th></tr></thead>
           <tbody className="divide-y divide-rose/30">

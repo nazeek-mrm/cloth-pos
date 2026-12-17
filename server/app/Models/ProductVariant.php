@@ -15,6 +15,9 @@ class ProductVariant extends Model
     /** Stock on hand = sum of the stock ledger. */
     public const STOCK_SQL = '(select coalesce(sum(qty), 0) from stock_movements where stock_movements.variant_id = product_variants.id)';
 
+    /** Units promised to website customers whose orders are not finished yet. Not sellable at the counter. */
+    public const RESERVED_SQL = "(select coalesce(sum(order_items.qty), 0) from order_items join orders on orders.id = order_items.order_id where order_items.variant_id = product_variants.id and orders.status in ('pending','confirmed','packed','shipped'))";
+
     protected $fillable = [
         'product_id', 'sku', 'barcode', 'size', 'color', 'image_url',
         'cost_price', 'sell_price', 'reorder_level', 'is_active',
@@ -26,6 +29,7 @@ class ProductVariant extends Model
         'reorder_level' => 'integer',
         'is_active'     => 'boolean',
         'stock'         => 'integer',
+        'reserved'      => 'integer',
     ];
 
     protected static function booted(): void
@@ -61,7 +65,9 @@ class ProductVariant extends Model
 
     public function scopeWithStock(Builder $q): Builder
     {
-        return $q->select('product_variants.*')->selectRaw(self::STOCK_SQL . ' as stock');
+        return $q->select('product_variants.*')
+            ->selectRaw(self::STOCK_SQL . ' as stock')
+            ->selectRaw(self::RESERVED_SQL . ' as reserved');
     }
 
     public function scopeLowStock(Builder $q): Builder

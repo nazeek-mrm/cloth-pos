@@ -67,7 +67,7 @@ function DropdownMenu({
         onClick={() => setOpen((o) => !o)}
         className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition ${
           hasActive
-            ? 'bg-wine text-cream shadow-sm'
+            ? 'bg-wine text-cream shadow-md shadow-wine/25'
             : 'text-wine/85 hover:bg-rose/35 hover:text-wine'
         }`}
       >
@@ -79,7 +79,7 @@ function DropdownMenu({
       </button>
 
       {open && (
-        <div className="absolute left-0 top-full z-50 mt-2 w-52 overflow-hidden rounded-2xl border border-rose/60 bg-white p-1.5 shadow-xl">
+        <div className="pop-in absolute left-0 top-full z-50 mt-2 w-56 overflow-hidden rounded-2xl border border-rose/60 bg-white p-1.5 shadow-[var(--shadow-pop)]">
           {items.map((n) => (
             <NavLink
               key={n.to}
@@ -125,7 +125,7 @@ export default function Layout() {
   return (
     <div className="min-h-screen bg-paper">
       {/* Modern Sticky Top Navigation Bar */}
-      <header className="sticky top-0 z-40 border-b border-rose/60 bg-white/90 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-gold/30 bg-white/80 shadow-[0_8px_24px_-18px_rgb(59_30_84/0.45)] backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
           {/* Brand + Mobile Trigger */}
           <div className="flex items-center gap-3">
@@ -142,7 +142,7 @@ export default function Layout() {
           </div>
 
           {/* Desktop Pill Navigation */}
-          <nav className="hidden items-center gap-1 rounded-2xl border border-rose/50 bg-paper/75 p-1 lg:flex">
+          <nav className="hidden items-center gap-1 rounded-2xl border border-rose/60 bg-cream/80 p-1 lg:flex">
             {primaryItems.map((n) => (
               <NavLink
                 key={n.to}
@@ -151,7 +151,7 @@ export default function Layout() {
                 className={({ isActive }) =>
                   `flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition ${
                     isActive
-                      ? 'bg-wine text-cream shadow-sm'
+                      ? 'bg-wine text-cream shadow-md shadow-wine/25'
                       : 'text-wine/85 hover:bg-rose/35 hover:text-wine'
                   }`
                 }
@@ -168,7 +168,7 @@ export default function Layout() {
           {/* User Profile & Sign Out */}
           <div className="flex items-center gap-2.5">
             <div className="hidden items-center gap-2.5 rounded-full border border-rose/60 bg-paper/70 py-1 pl-1.5 pr-3.5 sm:flex">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-wine text-xs font-semibold text-cream">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-wine to-mauve text-xs font-semibold text-cream ring-2 ring-gold/50">
                 {initials}
               </span>
               <div className="leading-tight">
@@ -239,6 +239,10 @@ export default function Layout() {
       <main className="mx-auto max-w-[1600px] p-4 sm:p-6 lg:p-8">
         <Outlet />
       </main>
+
+      <footer className="pb-6 pt-2 text-center text-[11px] uppercase tracking-[0.25em] text-mauve/70 print:hidden">
+        Ken&rsquo;s Collection &middot; Est. in style
+      </footer>
     </div>
   );
 }

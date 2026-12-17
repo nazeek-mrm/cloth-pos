@@ -45,7 +45,8 @@ class PosController extends Controller
             'barcode'       => $v->barcode,
             'sell_price'    => $v->sell_price,
             'cost_price'    => $staff ? $v->cost_price : null,
-            'stock'         => $v->stock,
+            'stock'         => max(0, (int) $v->stock - (int) $v->reserved), // sellable now (on hand minus website reservations)
+            'reserved'      => (int) $v->reserved,
         ]);
     }
 

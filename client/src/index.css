@@ -1,52 +1,108 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------
+   Ken's Collection POS — design tokens
+   Classical: serif headings, ivory paper, hairline borders, gold accents.
+   Modern: soft elevation, rounded corners, smooth motion, tabular numbers.
+---------------------------------------------------------------- */
 @theme {
-  --color-wine: #3B1E54;
-  --color-mauve: #9B7EBD;
-  --color-rose: #D4BEE4;
-  --color-cream: #EEEEEE;
-  --color-paper: #EEEEEE;
+  --color-wine: #3B1E54;      /* deep plum: primary */
+  --color-mauve: #8B6BAE;     /* muted violet: secondary text */
+  --color-rose: #D4BEE4;      /* lilac: borders and tints */
+  --color-cream: #FAF6F0;     /* soft ivory: fills and text on plum */
+  --color-paper: #F4EFE8;     /* warm page background */
+  --color-gold: #B08D57;      /* classical accent */
+  --color-ink: #241236;       /* body text */
+
   --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(59 30 84 / 0.05), 0 8px 24px -12px rgb(59 30 84 / 0.18);
+  --shadow-pop: 0 20px 50px -16px rgb(36 18 54 / 0.45);
 }
 
+html { -webkit-font-smoothing: antialiased; }
+
 body {
-  background: var(--color-paper);
-  color: #241236;
+  background:
+    radial-gradient(1200px 420px at 50% -120px, rgb(212 190 228 / 0.45), transparent 70%),
+    var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+}
+
+/* Money and quantities line up in columns */
+table, .num { font-variant-numeric: tabular-nums; }
+
+::selection { background: var(--color-rose); color: var(--color-wine); }
+
+/* Keyboard focus is always visible */
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; border-radius: 6px; }
+
+/* ---------- Reusable surfaces ---------- */
+.card {
+  background: #fff;
+  border: 1px solid rgb(212 190 228 / 0.7);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-card);
+}
+
+.eyebrow {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+/* Thin classical rule with a small diamond in the middle */
+.rule {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-gold);
+}
+.rule::before, .rule::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, rgb(176 141 87 / 0.55));
+}
+.rule::after { background: linear-gradient(270deg, transparent, rgb(176 141 87 / 0.55)); }
+.rule > span { width: 6px; height: 6px; transform: rotate(45deg); background: currentColor; }
+
+/* ---------- Motion ---------- */
+@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+
+.page-enter { animation: fade-up 0.35s ease-out both; }
+.pop-in { animation: pop-in 0.22s ease-out both; }
+
+.skeleton { position: relative; overflow: hidden; background: rgb(212 190 228 / 0.35); border-radius: 0.5rem; }
+.skeleton::after {
+  content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.6), transparent);
+  animation: shimmer 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
 /* Modern slim scrollbar */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #D4BEE4 transparent;
-}
-
-*::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-*::-webkit-scrollbar-thumb {
-  background-color: #D4BEE4;
-  border-radius: 9999px;
-}
-
-*::-webkit-scrollbar-thumb:hover {
-  background-color: #9B7EBD;
-}
-
-*::-webkit-scrollbar-button {
-  display: none;
-}
+* { scrollbar-width: thin; scrollbar-color: #D4BEE4 transparent; }
+*::-webkit-scrollbar { width: 6px; height: 6px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background-color: #D4BEE4; border-radius: 9999px; }
+*::-webkit-scrollbar-thumb:hover { background-color: #8B6BAE; }
+*::-webkit-scrollbar-button { display: none; }
 
 /* Print only the receipt (80 mm thermal paper) */
 @media print {
   @page { size: 80mm auto; margin: 0; }
+  body { background: #fff; }
   body * { visibility: hidden; }
   #receipt, #receipt * { visibility: visible; }
   #receipt { position: fixed; left: 0; top: 0; width: 80mm; padding: 4mm; background: #fff; }

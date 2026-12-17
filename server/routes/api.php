@@ -6,6 +6,7 @@ use App\Http\Controllers\BrandController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\InventoryController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PosController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\PurchaseOrderController;
@@ -13,11 +14,25 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ReturnController;
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\ShiftController;
+use App\Http\Controllers\ShopController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/shop', fn () => config('shop'));
+// Shop details used on receipts. Only safe fields are returned (never staff emails or discount limits).
+Route::get('/shop', [ShopController::class, 'info']);
+
+// ---- public website API (no login, rate limited) ----
+Route::prefix('shop')->group(function () {
+    Route::middleware('throttle:120,1')->group(function () {
+        Route::get('/info', [ShopController::class, 'info']);
+        Route::get('/categories', [ShopController::class, 'categories']);
+        Route::get('/products', [ShopController::class, 'products']);
+        Route::get('/products/{slug}', [ShopController::class, 'product']);
+    });
+    Route::post('/orders', [ShopController::class, 'placeOrder'])->middleware('throttle:10,1');
+    Route::get('/orders/{orderNo}', [ShopController::class, 'trackOrder'])->middleware('throttle:30,1');
+});
 
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:6,1');
 Route::post('/forgot-password', [AuthController::class, 'forgotPassword'])->middleware('throttle:5,1');
@@ -75,6 +90,12 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('/customers/{customer}', [CustomerController::class, 'destroy']);
 
         Route::post('/sales/{sale}/void', [SaleController::class, 'void']);
+
+        // website orders
+        Route::get('/orders', [OrderController::class, 'index']);
+        Route::get('/orders/{order}', [OrderController::class, 'show']);
+        Route::post('/orders/{order}/status', [OrderController::class, 'status']);
+        Route::post('/orders/{order}/paid', [OrderController::class, 'paid']);
         Route::get('/shifts', [ShiftController::class, 'index']);
 
         Route::get('/reports/sales', [ReportController::class, 'sales']);

@@ -100,7 +100,7 @@ export default function Products() {
           <Link
             key={p.id}
             to={`/products/${p.id}`}
-            className="flex flex-col gap-2 rounded-xl border border-rose/60 bg-white p-4 shadow-sm transition hover:border-wine sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-2 card p-4 transition hover:border-wine sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="min-w-0">
               <div className="truncate font-serif text-lg font-semibold text-wine">{p.name}</div>

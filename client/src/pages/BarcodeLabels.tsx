@@ -154,7 +154,7 @@ export default function BarcodeLabels() {
             />
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-rose/50 bg-white shadow-sm">
+          <div className="overflow-x-auto card">
             <table className="w-full">
               <thead className="border-b border-rose/50 bg-cream/60">
                 <tr>
@@ -188,7 +188,7 @@ export default function BarcodeLabels() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-rose/50 bg-white p-4 shadow-sm">
+        <div className="card p-4">
           <h2 className="font-serif text-lg font-bold text-wine">Print Queue ({totalLabels} tags)</h2>
           <p className="mb-3 text-xs text-mauve">Set how many hang-tags to print per variant.</p>
 

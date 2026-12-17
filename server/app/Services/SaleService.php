@@ -8,6 +8,7 @@ use App\Models\Sale;
 use App\Models\Shift;
 use App\Models\User;
 use App\Support\Audit;
+use App\Support\Counter;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -54,7 +55,7 @@ class SaleService
                     self::fail('items', 'An item in the cart is no longer available.');
                 }
 
-                $available = StockService::stock($id);
+                $available = StockService::available($id);
                 if ($available < $l['qty']) {
                     self::fail('items', "Not enough stock for {$v->product->name} ({$available} left).");
                 }
@@ -145,12 +146,7 @@ class SaleService
             }
 
             // invoice number: KC-20261129-0001 (taken from a locked counter row, so numbers never repeat)
-            $counterName = 'invoice-' . $at->format('Ymd');
-            DB::table('counters')->insertOrIgnore(['name' => $counterName, 'value' => 0]);
-            $counter = DB::table('counters')->where('name', $counterName)->lockForUpdate()->first();
-            $next = (int) $counter->value + 1;
-            DB::table('counters')->where('name', $counterName)->update(['value' => $next]);
-            $invoice = 'KC-' . $at->format('Ymd') . '-' . str_pad((string) $next, 4, '0', STR_PAD_LEFT);
+            $invoice = self::nextInvoiceNo($at);
 
             $earned = $customer ? intdiv($total, (int) config('shop.points_per_cents')) : 0;
 
@@ -198,6 +194,12 @@ class SaleService
 
             return self::detail($sale);
         });
+    }
+
+    /** KC-20261129-0001 — call inside a transaction (the counter row is locked). */
+    public static function nextInvoiceNo(Carbon $at): string
+    {
+        return 'KC-' . $at->format('Ymd') . '-' . str_pad((string) Counter::next('invoice-' . $at->format('Ymd')), 4, '0', STR_PAD_LEFT);
     }
 
     public static function void(User $user, Sale $sale, string $reason): Sale

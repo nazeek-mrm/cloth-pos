@@ -47,7 +47,7 @@ function Panel({ title, endpoint, noun }: { title: string; endpoint: 'categories
   });
 
   return (
-    <section className="rounded-xl border border-rose/60 bg-white p-5 shadow-sm">
+    <section className="card p-5">
       <h2 className="font-serif text-xl font-semibold text-wine">{title}</h2>
 
       <form

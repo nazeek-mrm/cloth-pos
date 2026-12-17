@@ -1,22 +1,25 @@
-import type { ReactNode } from 'react';
+import { Suspense, lazy, type ReactNode } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import Layout, { navItems } from './layout/Layout';
-import Login from './pages/Login';
-import Dashboard from './pages/Dashboard';
-import Products from './pages/Products';
-import ProductForm from './pages/ProductForm';
-import Catalog from './pages/Catalog';
-import Sell from './pages/Sell';
-import Shift from './pages/Shift';
-import Bills from './pages/Bills';
-import Customers from './pages/Customers';
-import Inventory from './pages/Inventory';
-import Purchasing from './pages/Purchasing';
-import Reports from './pages/Reports';
-import Staff from './pages/Staff';
-import AuditLogs from './pages/AuditLogs';
-import BarcodeLabels from './pages/BarcodeLabels';
+import { Skeleton } from './components/ui';
 import { type Role, useAuth } from './store/auth';
+
+// Each screen loads only when it is opened, so the first page appears faster.
+const Login = lazy(() => import('./pages/Login'));
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const Products = lazy(() => import('./pages/Products'));
+const ProductForm = lazy(() => import('./pages/ProductForm'));
+const Catalog = lazy(() => import('./pages/Catalog'));
+const Sell = lazy(() => import('./pages/Sell'));
+const Shift = lazy(() => import('./pages/Shift'));
+const Bills = lazy(() => import('./pages/Bills'));
+const Customers = lazy(() => import('./pages/Customers'));
+const Inventory = lazy(() => import('./pages/Inventory'));
+const Purchasing = lazy(() => import('./pages/Purchasing'));
+const Reports = lazy(() => import('./pages/Reports'));
+const Staff = lazy(() => import('./pages/Staff'));
+const AuditLogs = lazy(() => import('./pages/AuditLogs'));
+const BarcodeLabels = lazy(() => import('./pages/BarcodeLabels'));
 
 const staff: Role[] = ['admin', 'manager'];
 
@@ -45,7 +48,16 @@ const pages: Record<string, ReactNode> = {
 
 export default function App() {
   return (
-    <Routes>
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-5xl space-y-4 p-8">
+          <Skeleton className="h-8 w-56" />
+          <Skeleton className="h-40 w-full" />
+          <Skeleton className="h-40 w-full" />
+        </div>
+      }
+    >
+      <Routes>
       <Route path="/login" element={<Login />} />
       <Route
         element={
@@ -65,6 +77,7 @@ export default function App() {
         <Route path="/products/:id" element={<Guard roles={staff}><ProductForm /></Guard>} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+      </Routes>
+    </Suspense>
   );
 }

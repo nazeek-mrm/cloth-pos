@@ -180,7 +180,7 @@ export default function ProductForm() {
       {error && <div className="mt-4 rounded-lg border border-rose bg-cream px-3 py-2 text-sm text-wine">{error}</div>}
 
       {/* Basic details */}
-      <section className="mt-5 rounded-xl border border-rose/60 bg-white p-5 shadow-sm">
+      <section className="mt-5 card p-5">
         <div className="grid gap-4 md:grid-cols-3">
           <div className="md:col-span-3">
             <label className={labelCls}>Product name</label>
@@ -245,7 +245,7 @@ export default function ProductForm() {
       </section>
 
       {/* Generator */}
-      <section className="mt-5 rounded-xl border border-rose/60 bg-white p-5 shadow-sm">
+      <section className="mt-5 card p-5">
         <h2 className="font-serif text-xl font-semibold text-wine">Quick variant generator</h2>
         <p className="text-sm text-mauve">Pick sizes and type colors. One variant is created for every combination.</p>
 
@@ -284,7 +284,7 @@ export default function ProductForm() {
       </section>
 
       {/* Variants */}
-      <section className="mt-5 rounded-xl border border-rose/60 bg-white p-5 shadow-sm">
+      <section className="mt-5 card p-5">
         <div className="flex items-center justify-between">
           <h2 className="font-serif text-xl font-semibold text-wine">Variants ({variants.length})</h2>
           <button type="button" onClick={() => setVariants([...variants, blank()])} className={btnOutline}>

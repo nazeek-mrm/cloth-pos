@@ -61,7 +61,7 @@ export default function AuditLogs() {
     <div>
       <PageHeader title="Audit Log" subtitle="Traceable history of sensitive actions across the shop" />
 
-      <div className="mb-4 grid grid-cols-1 gap-3 rounded-2xl border border-rose/50 bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-5">
+      <div className="mb-4 grid grid-cols-1 gap-3 card p-4 sm:grid-cols-2 lg:grid-cols-5">
         <input
           className={inputCls}
           placeholder="Search description..."
@@ -83,7 +83,7 @@ export default function AuditLogs() {
         </button>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-rose/50 bg-white shadow-sm">
+      <div className="overflow-x-auto card">
         <table className="w-full">
           <thead className="border-b border-rose/50 bg-cream/60">
             <tr>

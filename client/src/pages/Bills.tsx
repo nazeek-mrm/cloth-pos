@@ -194,7 +194,7 @@ function BillList() {
         </select>
       </div>
 
-      <div className="mt-4 overflow-x-auto rounded-xl border border-rose/60 bg-white">
+      <div className="mt-4 overflow-x-auto card">
         <table className="w-full min-w-[560px]">
           <thead className="border-b border-rose/50 bg-cream/50">
             <tr><th className={th}>Bill</th><th className={th}>Date</th><th className={th}>Cashier</th><th className={th}>Customer</th><th className={th}>Total</th><th className={th}>Status</th></tr>
@@ -229,7 +229,7 @@ function ReturnList() {
 
   return (
     <div className="mt-5">
-      <div className="overflow-x-auto rounded-xl border border-rose/60 bg-white">
+      <div className="overflow-x-auto card">
         <table className="w-full min-w-[560px]">
           <thead className="border-b border-rose/50 bg-cream/50">
             <tr><th className={th}>Return</th><th className={th}>Bill</th><th className={th}>Date</th><th className={th}>By</th><th className={th}>Method</th><th className={th}>Refund</th><th className={th}>Reason</th></tr>

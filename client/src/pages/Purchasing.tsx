@@ -70,7 +70,7 @@ function Suppliers() {
       <div className="grid gap-3 md:grid-cols-2">
         {list.data?.length === 0 && <p className="text-mauve">No suppliers yet.</p>}
         {list.data?.map((s) => (
-          <div key={s.id} className="flex items-start justify-between gap-3 rounded-xl border border-rose/60 bg-white p-4 shadow-sm">
+          <div key={s.id} className="flex items-start justify-between gap-3 card p-4">
             <div className="min-w-0">
               <div className="font-serif text-lg font-semibold text-wine">{s.name}</div>
               <div className="text-sm text-mauve">{[s.phone, s.email].filter(Boolean).join(' · ') || 'No contact details'}</div>
@@ -222,7 +222,7 @@ function PODetailModal({ id, onClose }: { id: number; onClose: () => void }) {
           </div>
           {p.notes && <p className="mt-2 text-sm text-mauve">Notes: {p.notes}</p>}
           <ErrorBox message={error} />
-          <div className="mt-4 overflow-x-auto rounded-xl border border-rose/60 bg-white">
+          <div className="mt-4 overflow-x-auto card">
             <table className="w-full">
               <thead className="border-b border-rose/50 bg-cream/50"><tr><th className={th}>Item</th><th className={th}>Qty</th><th className={th}>Unit cost</th><th className={th}>Line</th></tr></thead>
               <tbody className="divide-y divide-rose/30">
@@ -266,7 +266,7 @@ function Orders() {
       <div className="mb-3 flex justify-end">
         <button className={btnPrimary} onClick={() => setCreating(true)}><Icon name="plus" className="h-4 w-4" /> New purchase order</button>
       </div>
-      <div className="overflow-x-auto rounded-xl border border-rose/60 bg-white">
+      <div className="overflow-x-auto card">
         <table className="w-full min-w-[560px]">
           <thead className="border-b border-rose/50 bg-cream/50"><tr><th className={th}>Order</th><th className={th}>Supplier</th><th className={th}>Date</th><th className={th}>Items</th><th className={th}>Total</th><th className={th}>Status</th></tr></thead>
           <tbody className="divide-y divide-rose/30">

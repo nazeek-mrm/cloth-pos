@@ -14,6 +14,13 @@ return [
     'cashier_max_discount_percent' => 10,
     // Bills older than this many days cannot be returned.
     'return_days' => 30,
+    // Website delivery. Money is in cents: 35000 = LKR 350.
+    'shipping_fee'       => 35000,
+    'free_shipping_over' => 1500000, // free delivery for orders of LKR 15,000 or more
+
+    // Shown to website customers who choose bank transfer. Set SHOP_BANK_DETAILS in .env.
+    'bank_details' => env('SHOP_BANK_DETAILS', 'Bank details will be confirmed by our team after you place the order.'),
+
     // Receives password reset codes. Empty means the code goes to the staff member's own email.
     'recovery_backup_email' => env('RECOVERY_BACKUP_EMAIL'),
 ];

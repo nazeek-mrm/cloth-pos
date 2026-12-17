@@ -80,6 +80,7 @@ class ProductController extends Controller
             'description' => $data['description'] ?? null,
             'image_url'   => $data['image_url'] ?? null,
             'is_active'   => $data['is_active'] ?? true,
+            'is_online'   => $data['is_online'] ?? true,
         ];
     }
 
@@ -132,6 +133,7 @@ class ProductController extends Controller
             'description' => 'nullable|string|max:2000',
             'image_url'   => 'nullable|string|max:500',
             'is_active'   => 'sometimes|boolean',
+            'is_online'   => 'sometimes|boolean',
             'variants'    => 'required|array|min:1',
             'variants.*.id'            => 'nullable|integer',
             'variants.*.size'          => 'nullable|string|max:20',

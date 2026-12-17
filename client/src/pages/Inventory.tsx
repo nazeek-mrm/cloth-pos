@@ -77,7 +77,7 @@ function History({ row, onClose }: { row: StockRow; onClose: () => void }) {
   return (
     <Modal title="Stock history" onClose={onClose} wide>
       <p className="mb-3 text-sm text-mauve">{row.product?.name} · {variantLabel(row.size, row.color)}</p>
-      <div className="overflow-x-auto rounded-xl border border-rose/60 bg-white">
+      <div className="overflow-x-auto card">
         <table className="w-full">
           <thead className="border-b border-rose/50 bg-cream/50">
             <tr><th className={th}>Date</th><th className={th}>Type</th><th className={th}>Qty</th><th className={th}>Note</th><th className={th}>By</th></tr>
@@ -138,7 +138,7 @@ export default function Inventory() {
         </label>
       </div>
 
-      <div className="mt-4 overflow-x-auto rounded-xl border border-rose/60 bg-white">
+      <div className="mt-4 overflow-x-auto card">
         <table className="w-full min-w-[640px]">
           <thead className="border-b border-rose/50 bg-cream/50">
             <tr><th className={th}>Product</th><th className={th}>Variant</th><th className={th}>SKU</th><th className={th}>Stock</th><th className={th}></th></tr>

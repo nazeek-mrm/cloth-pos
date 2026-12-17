@@ -61,6 +61,7 @@ class ReportController extends Controller
 
             $out['today']['profit'] = $out['today']['sales'] - (int) $cost;
             $out['low_stock_count'] = ProductVariant::lowStock()->count();
+            $out['pending_orders'] = \App\Models\Order::where('status', 'pending')->count();
             $out['low_stock'] = ProductVariant::withStock()->with('product:id,name')
                 ->lowStock()->orderByRaw(ProductVariant::STOCK_SQL)->limit(5)->get()
                 ->map(fn ($v) => [

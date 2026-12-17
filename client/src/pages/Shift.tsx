@@ -50,7 +50,7 @@ export default function ShiftPage() {
       <PageHeader title="Shift" subtitle="Cash drawer for your working session" />
 
       {result && (
-        <div className="mb-5 rounded-xl border border-rose/60 bg-white p-5">
+        <div className="mb-5 card p-5">
           <h2 className="font-serif text-xl font-semibold text-wine">Shift closed</h2>
           <p className="mt-1 text-sm text-mauve">
             Expected {formatLKR(result.expected_cash ?? 0)} · Counted {formatLKR(result.closing_cash ?? 0)} ·{' '}
@@ -73,7 +73,7 @@ export default function ShiftPage() {
             <StatCard label="Card + bank" value={formatLKR(s.card + s.bank)} />
           </div>
 
-          <div className="mt-5 max-w-lg rounded-xl border border-rose/60 bg-white p-5 shadow-sm">
+          <div className="mt-5 max-w-lg card p-5">
             <h2 className="font-serif text-xl font-semibold text-wine">Close shift</h2>
             <div className="mt-3 space-y-1 text-sm text-mauve">
               <div className="flex justify-between"><span>Opening cash</span><span>{formatLKR(shift.opening_cash)}</span></div>
@@ -108,7 +108,7 @@ export default function ShiftPage() {
       {staff && (
         <section className="mt-8">
           <h2 className="font-serif text-xl font-semibold text-wine">Shift history</h2>
-          <div className="mt-3 overflow-x-auto rounded-xl border border-rose/60 bg-white">
+          <div className="mt-3 overflow-x-auto card">
             <table className="w-full">
               <thead className="border-b border-rose/50 bg-cream/50">
                 <tr><th className={th}>Cashier</th><th className={th}>Opened</th><th className={th}>Closed</th><th className={th}>Expected</th><th className={th}>Counted</th><th className={th}>Difference</th></tr>

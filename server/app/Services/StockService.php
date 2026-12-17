@@ -2,15 +2,33 @@
 
 namespace App\Services;
 
+use App\Models\Order;
 use App\Models\StockMovement;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class StockService
 {
     public static function stock(int $variantId): int
     {
         return (int) StockMovement::where('variant_id', $variantId)->sum('qty');
+    }
+
+    /** Units promised to website orders that are not finished yet. */
+    public static function reserved(int $variantId): int
+    {
+        return (int) DB::table('order_items')
+            ->join('orders', 'orders.id', '=', 'order_items.order_id')
+            ->where('order_items.variant_id', $variantId)
+            ->whereIn('orders.status', Order::RESERVING)
+            ->sum('order_items.qty');
+    }
+
+    /** What can still be sold, at the counter or online: on hand minus reserved. */
+    public static function available(int $variantId): int
+    {
+        return max(0, self::stock($variantId) - self::reserved($variantId));
     }
 
     /** Adds one line to the stock ledger. qty is positive for stock in, negative for stock out. */

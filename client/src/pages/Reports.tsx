@@ -53,7 +53,7 @@ function SalesTab({ from, to }: { from: string; to: string }) {
         <StatCard label="Profit (sales - cost)" value={formatLKR(d?.totals.profit ?? 0)} />
       </div>
 
-      <section className="mt-5 rounded-xl border border-rose/60 bg-white p-5 shadow-sm">
+      <section className="mt-5 card p-5">
         <h2 className="font-serif text-xl font-semibold text-wine">Daily sales</h2>
         <div className="mt-4 overflow-x-auto">
           <div className="min-w-[320px]" style={{ width: Math.max(320, (d?.rows.length ?? 0) * 44) }}>
@@ -63,7 +63,7 @@ function SalesTab({ from, to }: { from: string; to: string }) {
       </section>
 
       <div className="mt-5 flex justify-end"><button className={btnOutline} onClick={exportCsv} disabled={!d?.rows.length}>Download CSV</button></div>
-      <div className="mt-2 overflow-x-auto rounded-xl border border-rose/60 bg-white">
+      <div className="mt-2 overflow-x-auto card">
         <table className="w-full min-w-[620px]">
           <thead className="border-b border-rose/50 bg-cream/50">
             <tr><th className={th}>Date</th><th className={th}>Bills</th><th className={th}>Discounts</th><th className={th}>Sales</th><th className={th}>Returns</th><th className={th}>Profit</th></tr>
@@ -82,13 +82,13 @@ function SalesTab({ from, to }: { from: string; to: string }) {
       </div>
 
       <div className="mt-5 grid gap-5 md:grid-cols-2">
-        <section className="rounded-xl border border-rose/60 bg-white p-5 shadow-sm">
+        <section className="card p-5">
           <h2 className="font-serif text-xl font-semibold text-wine">By payment method</h2>
           <ul className="mt-3 divide-y divide-rose/40">
             {d?.methods.map((m) => <li key={m.method} className="flex justify-between py-2 text-sm"><span className="capitalize">{m.method}</span><span className="font-medium">{formatLKR(Number(m.total))}</span></li>)}
           </ul>
         </section>
-        <section className="rounded-xl border border-rose/60 bg-white p-5 shadow-sm">
+        <section className="card p-5">
           <h2 className="font-serif text-xl font-semibold text-wine">Cashier performance</h2>
           <ul className="mt-3 divide-y divide-rose/40">
             {d?.cashiers.map((c) => <li key={c.name} className="flex justify-between py-2 text-sm"><span>{c.name} <span className="text-mauve">· {c.bills} bills</span></span><span className="font-medium">{formatLKR(Number(c.total))}</span></li>)}
@@ -115,7 +115,7 @@ function ProductsTab({ from, to }: { from: string; to: string }) {
           ...rows.map((x) => [x.name, variantLabel(x.size, x.color), x.sku, x.qty, centsToLKR(Number(x.revenue)), centsToLKR(Number(x.profit))]),
         ])}>Download CSV</button>
       </div>
-      <div className="mt-2 overflow-x-auto rounded-xl border border-rose/60 bg-white">
+      <div className="mt-2 overflow-x-auto card">
         <table className="w-full min-w-[560px]">
           <thead className="border-b border-rose/50 bg-cream/50"><tr><th className={th}>#</th><th className={th}>Product</th><th className={th}>Variant</th><th className={th}>Sold</th><th className={th}>Revenue</th><th className={th}>Profit</th></tr></thead>
           <tbody className="divide-y divide-rose/30">
@@ -150,7 +150,7 @@ function StockTab() {
           ...d.rows.map((x) => [x.name, variantLabel(x.size, x.color), x.sku, x.stock, x.reorder, centsToLKR(x.cost_value), centsToLKR(x.retail_value)]),
         ])}>Download CSV</button>
       </div>
-      <div className="mt-2 overflow-x-auto rounded-xl border border-rose/60 bg-white">
+      <div className="mt-2 overflow-x-auto card">
         <table className="w-full min-w-[620px]">
           <thead className="border-b border-rose/50 bg-cream/50"><tr><th className={th}>Product</th><th className={th}>Variant</th><th className={th}>SKU</th><th className={th}>Stock</th><th className={th}>Cost value</th><th className={th}>Retail value</th></tr></thead>
           <tbody className="divide-y divide-rose/30">
