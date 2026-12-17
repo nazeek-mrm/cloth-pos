@@ -203,11 +203,37 @@ function PayModal({ onClose, onDone }: { onClose: () => void; onDone: (s: SaleDe
     onError: (e) => setError(errMsg(e)),
   });
 
+  const hasAnyAmount = Boolean(cash || card || bank);
+  const resetAmounts = () => {
+    setCash('');
+    setCard('');
+    setBank('');
+    setError('');
+  };
+
   const field = (label: string, v: string, set: (s: string) => void, quick?: boolean) => (
     <div>
       <label className={labelCls}>{label} (LKR)</label>
       <div className="flex gap-2">
-        <input className={inputCls} inputMode="decimal" value={v} onChange={(e) => set(e.target.value)} />
+        <div className="relative flex-1">
+          <input
+            className={`${inputCls} ${v ? 'pr-9' : ''}`}
+            inputMode="decimal"
+            value={v}
+            onChange={(e) => set(e.target.value)}
+          />
+          {v && (
+            <button
+              type="button"
+              onClick={() => set('')}
+              aria-label={`Clear ${label}`}
+              title={`Clear ${label}`}
+              className="absolute inset-y-0 right-2.5 flex items-center px-1 text-mauve transition hover:text-wine"
+            >
+              <Icon name="close" className="h-4 w-4" />
+            </button>
+          )}
+        </div>
         {quick && (
           <button type="button" className={btnOutline} onClick={() => set(centsToLKR(t.total))}>
             Exact
@@ -240,16 +266,26 @@ function PayModal({ onClose, onDone }: { onClose: () => void; onDone: (s: SaleDe
         )}
       </div>
 
-      <button
-        className={`${btnPrimary} mt-4 w-full py-3 text-base`}
-        disabled={pay.isPending || (short > 0 && t.total > 0)}
-        onClick={() => {
-          setError('');
-          pay.mutate();
-        }}
-      >
-        {pay.isPending ? 'Saving...' : 'Complete sale'}
-      </button>
+      <div className="mt-4 flex gap-2.5">
+        <button
+          type="button"
+          className={`${btnOutline} py-3 px-5 text-sm`}
+          disabled={!hasAnyAmount || pay.isPending}
+          onClick={resetAmounts}
+        >
+          Reset
+        </button>
+        <button
+          className={`${btnPrimary} flex-1 py-3 text-base`}
+          disabled={pay.isPending || (short > 0 && t.total > 0)}
+          onClick={() => {
+            setError('');
+            pay.mutate();
+          }}
+        >
+          {pay.isPending ? 'Saving...' : 'Complete sale'}
+        </button>
+      </div>
     </Modal>
   );
 }
