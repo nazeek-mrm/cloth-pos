@@ -171,17 +171,54 @@ function HeldBills({ onClose }: { onClose: () => void }) {
 }
 
 /* ---------- payment ---------- */
+type PayMode = 'cash' | 'card' | 'bank' | 'split';
+
 function PayModal({ onClose, onDone }: { onClose: () => void; onDone: (s: SaleDetail) => void }) {
   const cart = useCart();
   const t = cartTotals(cart);
-  const [cash, setCash] = useState('');
+  const [mode, setMode] = useState<PayMode>('cash');
+  const [cash, setCash] = useState(centsToLKR(t.total));
   const [card, setCard] = useState('');
   const [bank, setBank] = useState('');
   const [error, setError] = useState('');
 
-  const tendered = lkrToCents(cash) + lkrToCents(card) + lkrToCents(bank);
+  const payments =
+    mode === 'card'
+      ? [{ method: 'card', amount: t.total }]
+      : mode === 'bank'
+      ? [{ method: 'bank', amount: t.total }]
+      : mode === 'cash'
+      ? [{ method: 'cash', amount: lkrToCents(cash) }]
+      : [
+          { method: 'cash', amount: lkrToCents(cash) },
+          { method: 'card', amount: lkrToCents(card) },
+          { method: 'bank', amount: lkrToCents(bank) },
+        ];
+
+  const tendered = payments.reduce((sum, p) => sum + p.amount, 0);
   const change = Math.max(0, tendered - t.total);
   const short = Math.max(0, t.total - tendered);
+
+  const selectMode = (next: PayMode) => {
+    setMode(next);
+    setError('');
+    if (next === 'cash') {
+      setCash(centsToLKR(t.total));
+      setCard('');
+      setBank('');
+    } else if (next === 'split') {
+      setCash('');
+      setCard('');
+      setBank('');
+    }
+  };
+
+  const resetAmounts = () => {
+    setCash('');
+    setCard('');
+    setBank('');
+    setError('');
+  };
 
   const pay = useMutation({
     mutationFn: async () =>
@@ -192,33 +229,22 @@ function PayModal({ onClose, onDone }: { onClose: () => void; onDone: (s: SaleDe
           items: cart.lines.map((l) => ({ variant_id: l.variantId, qty: l.qty, discount: l.discount })),
           bill_discount: cart.billDiscount,
           points_used: 0,
-          payments: [
-            { method: 'cash', amount: lkrToCents(cash) },
-            { method: 'card', amount: lkrToCents(card) },
-            { method: 'bank', amount: lkrToCents(bank) },
-          ].filter((p) => p.amount > 0),
+          payments: payments.filter((p) => p.amount > 0),
         })
       ).data,
     onSuccess: onDone,
     onError: (e) => setError(errMsg(e)),
   });
 
-  const hasAnyAmount = Boolean(cash || card || bank);
-  const resetAmounts = () => {
-    setCash('');
-    setCard('');
-    setBank('');
-    setError('');
-  };
-
-  const field = (label: string, v: string, set: (s: string) => void, quick?: boolean) => (
+  const amountInput = (label: string, v: string, set: (s: string) => void, showExact?: boolean) => (
     <div>
-      <label className={labelCls}>{label} (LKR)</label>
+      <label className={labelCls}>{label}</label>
       <div className="flex gap-2">
         <div className="relative flex-1">
           <input
             className={`${inputCls} ${v ? 'pr-9' : ''}`}
             inputMode="decimal"
+            placeholder="0.00"
             value={v}
             onChange={(e) => set(e.target.value)}
           />
@@ -227,14 +253,13 @@ function PayModal({ onClose, onDone }: { onClose: () => void; onDone: (s: SaleDe
               type="button"
               onClick={() => set('')}
               aria-label={`Clear ${label}`}
-              title={`Clear ${label}`}
-              className="absolute inset-y-0 right-2.5 flex items-center px-1 text-mauve transition hover:text-wine"
+              className="absolute inset-y-0 right-2.5 flex items-center px-1 text-mauve hover:text-wine"
             >
               <Icon name="close" className="h-4 w-4" />
             </button>
           )}
         </div>
-        {quick && (
+        {showExact && (
           <button type="button" className={btnOutline} onClick={() => set(centsToLKR(t.total))}>
             Exact
           </button>
@@ -251,41 +276,75 @@ function PayModal({ onClose, onDone }: { onClose: () => void; onDone: (s: SaleDe
       </div>
 
       <ErrorBox message={error} />
-      <div className="mt-4 space-y-3">
-        {field('Cash', cash, setCash, true)}
-        {field('Card', card, setCard)}
-        {field('Bank transfer', bank, setBank)}
+
+      {/* Simple method tabs */}
+      <div className="mt-4 grid grid-cols-4 gap-2">
+        {(
+          [
+            ['cash', 'Cash'],
+            ['card', 'Card'],
+            ['bank', 'Bank'],
+            ['split', 'Split'],
+          ] as const
+        ).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => selectMode(id)}
+            className={`rounded-xl py-2.5 text-sm font-semibold transition ${
+              mode === id
+                ? 'bg-wine text-cream shadow-sm'
+                : 'border border-rose bg-white text-wine hover:bg-cream'
+            }`}
+          >
+            {label}
+          </button>
+        ))}
       </div>
 
-      <div className="mt-4 flex justify-between rounded-lg border border-rose/60 bg-white px-4 py-3 text-sm">
-        <span>Received {formatLKR(tendered)}</span>
-        {short > 0 ? (
-          <span className="font-medium text-wine">Still due {formatLKR(short)}</span>
-        ) : (
-          <span className="font-medium text-wine">Change {formatLKR(change)}</span>
-        )}
-      </div>
+      {mode === 'cash' && (
+        <div className="mt-4 space-y-3">
+          {amountInput('Cash received (LKR)', cash, setCash, true)}
+          <div className="flex justify-between rounded-xl border border-rose/60 bg-white px-4 py-3 text-sm">
+            <span className="text-mauve">{short > 0 ? 'Still due' : 'Change to return'}</span>
+            <span className="num font-semibold text-wine">{formatLKR(short > 0 ? short : change)}</span>
+          </div>
+        </div>
+      )}
 
-      <div className="mt-4 flex gap-2.5">
-        <button
-          type="button"
-          className={`${btnOutline} py-3 px-5 text-sm`}
-          disabled={!hasAnyAmount || pay.isPending}
-          onClick={resetAmounts}
-        >
-          Reset
-        </button>
-        <button
-          className={`${btnPrimary} flex-1 py-3 text-base`}
-          disabled={pay.isPending || (short > 0 && t.total > 0)}
-          onClick={() => {
-            setError('');
-            pay.mutate();
-          }}
-        >
-          {pay.isPending ? 'Saving...' : 'Complete sale'}
-        </button>
-      </div>
+      {(mode === 'card' || mode === 'bank') && (
+        <div className="mt-4 rounded-xl border border-rose/60 bg-white px-4 py-3.5 text-center text-sm text-wine">
+          Charging <b className="num">{formatLKR(t.total)}</b> by{' '}
+          <b>{mode === 'card' ? 'Card' : 'Bank transfer'}</b>.
+        </div>
+      )}
+
+      {mode === 'split' && (
+        <div className="mt-4 space-y-3">
+          {amountInput('Cash (LKR)', cash, setCash)}
+          {amountInput('Card (LKR)', card, setCard)}
+          {amountInput('Bank transfer (LKR)', bank, setBank)}
+          <div className="flex items-center justify-between rounded-xl border border-rose/60 bg-white px-4 py-2.5 text-sm">
+            <span className="text-mauve">{short > 0 ? `Still due ${formatLKR(short)}` : `Change ${formatLKR(change)}`}</span>
+            {(cash || card || bank) && (
+              <button type="button" onClick={resetAmounts} className="text-xs font-semibold text-wine underline">
+                Reset
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      <button
+        className={`${btnPrimary} mt-4 w-full py-3 text-base`}
+        disabled={pay.isPending || (short > 0 && t.total > 0)}
+        onClick={() => {
+          setError('');
+          pay.mutate();
+        }}
+      >
+        {pay.isPending ? 'Saving...' : 'Complete sale'}
+      </button>
     </Modal>
   );
 }
