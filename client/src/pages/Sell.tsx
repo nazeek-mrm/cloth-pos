@@ -171,29 +171,19 @@ function HeldBills({ onClose }: { onClose: () => void }) {
 }
 
 /* ---------- payment ---------- */
-type PayMode = 'cash' | 'card' | 'bank' | 'split';
+type PayMode = 'cash' | 'card';
 
 function PayModal({ onClose, onDone }: { onClose: () => void; onDone: (s: SaleDetail) => void }) {
   const cart = useCart();
   const t = cartTotals(cart);
   const [mode, setMode] = useState<PayMode>('cash');
   const [cash, setCash] = useState(centsToLKR(t.total));
-  const [card, setCard] = useState('');
-  const [bank, setBank] = useState('');
   const [error, setError] = useState('');
 
   const payments =
     mode === 'card'
       ? [{ method: 'card', amount: t.total }]
-      : mode === 'bank'
-      ? [{ method: 'bank', amount: t.total }]
-      : mode === 'cash'
-      ? [{ method: 'cash', amount: lkrToCents(cash) }]
-      : [
-          { method: 'cash', amount: lkrToCents(cash) },
-          { method: 'card', amount: lkrToCents(card) },
-          { method: 'bank', amount: lkrToCents(bank) },
-        ];
+      : [{ method: 'cash', amount: lkrToCents(cash) }];
 
   const tendered = payments.reduce((sum, p) => sum + p.amount, 0);
   const change = Math.max(0, tendered - t.total);
@@ -204,20 +194,7 @@ function PayModal({ onClose, onDone }: { onClose: () => void; onDone: (s: SaleDe
     setError('');
     if (next === 'cash') {
       setCash(centsToLKR(t.total));
-      setCard('');
-      setBank('');
-    } else if (next === 'split') {
-      setCash('');
-      setCard('');
-      setBank('');
     }
-  };
-
-  const resetAmounts = () => {
-    setCash('');
-    setCard('');
-    setBank('');
-    setError('');
   };
 
   const pay = useMutation({
@@ -236,38 +213,6 @@ function PayModal({ onClose, onDone }: { onClose: () => void; onDone: (s: SaleDe
     onError: (e) => setError(errMsg(e)),
   });
 
-  const amountInput = (label: string, v: string, set: (s: string) => void, showExact?: boolean) => (
-    <div>
-      <label className={labelCls}>{label}</label>
-      <div className="flex gap-2">
-        <div className="relative flex-1">
-          <input
-            className={`${inputCls} ${v ? 'pr-9' : ''}`}
-            inputMode="decimal"
-            placeholder="0.00"
-            value={v}
-            onChange={(e) => set(e.target.value)}
-          />
-          {v && (
-            <button
-              type="button"
-              onClick={() => set('')}
-              aria-label={`Clear ${label}`}
-              className="absolute inset-y-0 right-2.5 flex items-center px-1 text-mauve hover:text-wine"
-            >
-              <Icon name="close" className="h-4 w-4" />
-            </button>
-          )}
-        </div>
-        {showExact && (
-          <button type="button" className={btnOutline} onClick={() => set(centsToLKR(t.total))}>
-            Exact
-          </button>
-        )}
-      </div>
-    </div>
-  );
-
   return (
     <Modal title="Payment" onClose={onClose}>
       <div className="rounded-xl bg-wine p-4 text-center text-cream">
@@ -277,14 +222,12 @@ function PayModal({ onClose, onDone }: { onClose: () => void; onDone: (s: SaleDe
 
       <ErrorBox message={error} />
 
-      {/* Simple method tabs */}
-      <div className="mt-4 grid grid-cols-4 gap-2">
+      {/* Cash / Card selector */}
+      <div className="mt-4 grid grid-cols-2 gap-2.5">
         {(
           [
             ['cash', 'Cash'],
             ['card', 'Card'],
-            ['bank', 'Bank'],
-            ['split', 'Split'],
           ] as const
         ).map(([id, label]) => (
           <button
@@ -302,36 +245,44 @@ function PayModal({ onClose, onDone }: { onClose: () => void; onDone: (s: SaleDe
         ))}
       </div>
 
-      {mode === 'cash' && (
+      {mode === 'cash' ? (
         <div className="mt-4 space-y-3">
-          {amountInput('Cash received (LKR)', cash, setCash, true)}
+          <div>
+            <label className={labelCls}>Cash received (LKR)</label>
+            <div className="flex gap-2">
+              <div className="relative flex-1">
+                <input
+                  className={`${inputCls} ${cash ? 'pr-9' : ''}`}
+                  inputMode="decimal"
+                  placeholder="0.00"
+                  value={cash}
+                  onChange={(e) => setCash(e.target.value)}
+                />
+                {cash && (
+                  <button
+                    type="button"
+                    onClick={() => setCash('')}
+                    aria-label="Clear cash amount"
+                    className="absolute inset-y-0 right-2.5 flex items-center px-1 text-mauve hover:text-wine"
+                  >
+                    <Icon name="close" className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
+              <button type="button" className={btnOutline} onClick={() => setCash(centsToLKR(t.total))}>
+                Exact
+              </button>
+            </div>
+          </div>
+
           <div className="flex justify-between rounded-xl border border-rose/60 bg-white px-4 py-3 text-sm">
             <span className="text-mauve">{short > 0 ? 'Still due' : 'Change to return'}</span>
             <span className="num font-semibold text-wine">{formatLKR(short > 0 ? short : change)}</span>
           </div>
         </div>
-      )}
-
-      {(mode === 'card' || mode === 'bank') && (
+      ) : (
         <div className="mt-4 rounded-xl border border-rose/60 bg-white px-4 py-3.5 text-center text-sm text-wine">
-          Charging <b className="num">{formatLKR(t.total)}</b> by{' '}
-          <b>{mode === 'card' ? 'Card' : 'Bank transfer'}</b>.
-        </div>
-      )}
-
-      {mode === 'split' && (
-        <div className="mt-4 space-y-3">
-          {amountInput('Cash (LKR)', cash, setCash)}
-          {amountInput('Card (LKR)', card, setCard)}
-          {amountInput('Bank transfer (LKR)', bank, setBank)}
-          <div className="flex items-center justify-between rounded-xl border border-rose/60 bg-white px-4 py-2.5 text-sm">
-            <span className="text-mauve">{short > 0 ? `Still due ${formatLKR(short)}` : `Change ${formatLKR(change)}`}</span>
-            {(cash || card || bank) && (
-              <button type="button" onClick={resetAmounts} className="text-xs font-semibold text-wine underline">
-                Reset
-              </button>
-            )}
-          </div>
+          Charging <b className="num">{formatLKR(t.total)}</b> by <b>Card</b>.
         </div>
       )}
 
