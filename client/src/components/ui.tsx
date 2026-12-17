@@ -20,7 +20,7 @@ export function Modal({
       >
         <div className="sticky top-0 z-10 border-b border-rose/50 bg-cream/95 px-6 pb-3 pt-4 backdrop-blur">
           <div className="flex items-center justify-between">
-            <h2 className="font-serif text-xl font-semibold text-wine">{title}</h2>
+            <h2 className="font-serif text-xl font-semibold capitalize text-wine">{title}</h2>
             <button onClick={onClose} className="rounded-lg p-1.5 text-mauve transition hover:bg-rose/40 hover:text-wine" aria-label="Close">
               <Icon name="close" />
             </button>

@@ -304,7 +304,7 @@ function PayModal({ onClose, onDone }: { onClose: () => void; onDone: (s: SaleDe
           pay.mutate();
         }}
       >
-        {pay.isPending ? 'Saving...' : 'Complete sale'}
+        {pay.isPending ? 'Saving...' : 'Complete Sale'}
       </button>
     </Modal>
   );
@@ -616,14 +616,14 @@ function Counter() {
       {modal === 'held' && <HeldBills onClose={() => setModal(null)} />}
 
       {receipt && (
-        <Modal title="Sale complete" onClose={() => setReceipt(null)}>
+        <Modal title="Sale Complete" onClose={() => setReceipt(null)}>
           <Receipt sale={receipt} />
           <div className="mt-4 flex gap-2">
             <button className={`${btnPrimary} flex-1`} onClick={() => window.print()}>
-              <Icon name="printer" className="h-4 w-4" /> Print receipt
+              <Icon name="printer" className="h-4 w-4" /> Print Receipt
             </button>
             <button className={`${btnOutline} flex-1`} onClick={() => setReceipt(null)}>
-              New sale
+              New Sale
             </button>
           </div>
         </Modal>
