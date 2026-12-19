@@ -5,7 +5,7 @@
 
 ## WEEK NO: 01
 
-- **For the Week Ending:** ____________________________
+- **For the Week Ending:** 29/11/2026
 - **Training Establishment:** NTC Lanka Campus (PVT) LTD
 - **Training Location:** ____________________________
 
@@ -13,21 +13,21 @@
 
 | Day | Date | Brief Description of the Work Carried Out |
 | :--- | :--- | :--- |
-| **Monday** | __________ | An introduction to NTC Lanka Campus (PVT) LTD was attended, and workplace rules, daily routines, and industrial training expectations were reviewed. |
-| **Tuesday** | __________ | The software development life cycle (SDLC) was studied independently, covering requirement gathering, system design, coding, testing, and maintenance. |
-| **Wednesday** | __________ | Core concepts of frontend and backend web development were researched, focusing on how client interfaces communicate with server-side logic and databases. |
-| **Thursday** | __________ | Fundamental HTML5 elements and CSS3 styling rules were practised through small layout exercises to understand page structure and visual formatting. |
-| **Friday** | __________ | **Office Holiday** |
-| **Saturday** | __________ | A basic personal portfolio webpage was built using HTML and CSS as a hands-on exercise, organising sections for an introduction, skills, and contact details. |
-| **Sunday** | __________ | The completed portfolio page was checked in the browser, alignment and styling issues were corrected, and the layout was refined for cleaner presentation. |
+| **Monday** | 23/11/2026 | Company orientation at NTC Lanka Campus (PVT) LTD was attended, and workplace rules and training guidelines were reviewed. |
+| **Tuesday** | 24/11/2026 | The software development life cycle (SDLC) was studied, covering planning, design, coding, testing, and maintenance. |
+| **Wednesday** | 25/11/2026 | Frontend and backend web development concepts, roles, and client-server communication were researched. |
+| **Thursday** | 26/11/2026 | Basic HTML5 tags and CSS3 styling rules were practised through simple page layout exercises. |
+| **Friday** | 27/11/2026 | **Office Holiday** |
+| **Saturday** | 28/11/2026 | A personal portfolio webpage was created with HTML and CSS, including profile, skills, and contact sections. |
+| **Sunday** | 29/11/2026 | The portfolio webpage was tested in the browser, layout and styling errors were fixed, and presentation was improved. |
 
 ### DETAILS AND NOTES OF WORK CARRIED OUT, PROBLEMS ENCOUNTERED AND HOW SOLVED ETC.,
 
-During the opening week of industrial training at NTC Lanka Campus (PVT) LTD, foundational workplace and web development concepts were covered through orientation, self-study, and practical exercises. On the first day, the office environment was introduced, and company guidelines, attendance expectations, and general training procedures were explained.
+In the first week at NTC Lanka Campus (PVT) LTD, basic workplace and web development topics were completed through orientation, self-study, and practice. First, the office environment was introduced, and company rules and training guidelines were explained.
 
-Next, the software development life cycle was reviewed to understand how real-world applications move from initial planning and design to implementation, testing, and ongoing support. Attention was also given to how frontend and backend layers are separated in modern web systems—where the frontend handles user interaction in the browser and the backend manages business rules, security, and database operations.
+The software development life cycle was studied to understand how applications are planned, designed, built, tested, and maintained. Frontend and backend roles were also compared, showing how browser interfaces connect with server logic and databases.
 
-Later in the week, HTML and CSS fundamentals were practised by creating structured pages with semantic tags, spacing, typography, and colour rules. As a practical assignment, a personal portfolio website was designed and coded from scratch. When the page was previewed in the browser, minor spacing and alignment inconsistencies were noticed between sections. These layout problems were fixed by adjusting CSS box-model properties and flex alignment, and the page was re-tested until it rendered cleanly. Overall, a solid foundation in structured web design and self-directed troubleshooting was established.
+Next, HTML and CSS basics were practised using semantic tags, colours, spacing, and page layouts. A personal portfolio website was then built from scratch. During browser testing, minor spacing and alignment issues were noticed between sections. These were solved by adjusting CSS box-model and flex properties, and the page was re-checked until it displayed neatly.
 
 ---
 
