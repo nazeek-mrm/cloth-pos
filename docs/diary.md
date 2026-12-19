@@ -5,7 +5,7 @@
 
 ## WEEK NO: 01
 
-- **For the Week Ending:** 29/11/2026
+- **For the Week Ending:** 18/10/2026
 - **Training Establishment:** NTC Lanka Campus (PVT) LTD
 - **Training Location:** ____________________________
 
@@ -13,13 +13,13 @@
 
 | Day | Date | Brief Description of the Work Carried Out |
 | :--- | :--- | :--- |
-| **Monday** | 23/11/2026 | Company orientation at NTC Lanka Campus (PVT) LTD was attended, and workplace rules and training guidelines were reviewed. |
-| **Tuesday** | 24/11/2026 | The software development life cycle (SDLC) was studied, covering planning, design, coding, testing, and maintenance. |
-| **Wednesday** | 25/11/2026 | Frontend and backend web development concepts, roles, and client-server communication were researched. |
-| **Thursday** | 26/11/2026 | Basic HTML5 tags and CSS3 styling rules were practised through simple page layout exercises. |
-| **Friday** | 27/11/2026 | **Office Holiday** |
-| **Saturday** | 28/11/2026 | A personal portfolio webpage was created with HTML and CSS, including profile, skills, and contact sections. |
-| **Sunday** | 29/11/2026 | The portfolio webpage was tested in the browser, layout and styling errors were fixed, and presentation was improved. |
+| **Monday** | 12/10/2026 | Company orientation at NTC Lanka Campus (PVT) LTD was attended, and workplace rules and training guidelines were reviewed. |
+| **Tuesday** | 13/10/2026 | The software development life cycle (SDLC) was studied, covering planning, design, coding, testing, and maintenance. |
+| **Wednesday** | 14/10/2026 | Frontend and backend web development concepts, roles, and client-server communication were researched. |
+| **Thursday** | 15/10/2026 | Basic HTML5 tags and CSS3 styling rules were practised through simple page layout exercises. |
+| **Friday** | 16/10/2026 | **Office Holiday** |
+| **Saturday** | 17/10/2026 | A personal portfolio webpage was created with HTML and CSS, including profile, skills, and contact sections. |
+| **Sunday** | 18/10/2026 | The portfolio webpage was tested in the browser, layout and styling errors were fixed, and presentation was improved. |
 
 ### DETAILS AND NOTES OF WORK CARRIED OUT, PROBLEMS ENCOUNTERED AND HOW SOLVED ETC.,
 
