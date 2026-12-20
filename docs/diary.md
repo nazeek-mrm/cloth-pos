@@ -23,11 +23,11 @@
 
 ### DETAILS AND NOTES OF WORK CARRIED OUT, PROBLEMS ENCOUNTERED AND HOW SOLVED ETC.,
 
-During the first week of training at NTC Lanka Campus (PVT) LTD, basic workplace practices and web development fundamentals were covered through orientation, self-study, and practical work. On Monday, the office environment was introduced, and company rules, attendance procedures, and training diary expectations were explained.
+During the first week of training at NTC Lanka Campus (PVT) LTD, basic workplace practices and web development fundamentals were covered through orientation, self-study, and practical work. Initially, the office environment was introduced, and company rules, attendance procedures, and training diary expectations were explained.
 
-On Tuesday and Wednesday, the software development life cycle (SDLC) was studied to understand how software moves through planning, design, coding, testing, and maintenance. Frontend and backend web development concepts were also compared—examining how browser interfaces handle user interaction while the server side manages logic, security, and database requests.
+Next, the software development life cycle (SDLC) was studied to understand how software moves through planning, design, coding, testing, and maintenance. Frontend and backend web development concepts were also compared—examining how browser interfaces handle user interaction while the server side manages logic, security, and database requests.
 
-On Thursday, HTML5 semantic tags and CSS3 styling rules (selectors, margins, padding, colours, and flexbox) were practised through small layout exercises. Over the weekend, a personal portfolio webpage was built with profile, skills, and contact sections. During browser testing on Sunday, minor spacing and alignment issues were noticed between sections on narrower screens. These were fixed by adjusting CSS box-model and flex properties, and the page was re-checked until it rendered cleanly.
+HTML5 semantic tags and CSS3 styling rules (selectors, margins, padding, colours, and flexbox) were then practised through small layout exercises. Afterward, a personal portfolio webpage was built with profile, skills, and contact sections. During browser testing, minor spacing and alignment issues were noticed between sections on narrower screens. These were fixed by adjusting CSS box-model and flex properties, and the page was re-checked until it rendered cleanly.
 
 ---
 
