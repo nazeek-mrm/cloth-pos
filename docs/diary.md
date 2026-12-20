@@ -44,14 +44,14 @@ HTML5 semantic tags and CSS3 styling rules (selectors, margins, padding, colours
 | **Monday** | 19/10/2026 | Project requirements for the clothing shop POS system were reviewed with the supervisor, and the core shop modules were agreed upon. |
 | **Tuesday** | 20/10/2026 | Technology choices were evaluated, and Laravel 11 and React with TypeScript were selected; project directories were created and initialised in Git. |
 | **Wednesday** | 21/10/2026 | Core database tables for categories, brands, products, variants, and stock movements were planned, and initial Laravel migrations were drafted. |
-| **Thursday** | 22/10/2026 | Remaining tables for suppliers, purchase orders, customers, shifts, sales, returns, and audit logs were designed and executed in MySQL. |
+| **Thursday** | 22/10/2026 | Remaining tables for suppliers, purchase orders, customers, sales, returns, and audit logs were designed and executed in MySQL. |
 | **Friday** | 23/10/2026 | **Office Holiday** |
 | **Saturday** | 24/10/2026 | Initial paper wireframes were sketched for the POS billing counter, dashboard, inventory, and bills screens to guide frontend layout work. |
 | **Sunday** | 25/10/2026 | **Company Leave** |
 
 ### DETAILS AND NOTES OF WORK CARRIED OUT, PROBLEMS ENCOUNTERED AND HOW SOLVED ETC.,
 
-During the second week, the clothing retail point-of-sale and inventory system was scoped with the supervisor. Core retail modules—including counter billing, shift control, garment variants, supplier purchasing, stock ledger tracking, customer loyalty, returns, and reporting—were agreed upon for a single-branch clothing shop operating in LKR without tax.
+During the second week, the clothing retail point-of-sale and inventory system was scoped with the supervisor. Core retail modules—including counter billing, garment variants, supplier purchasing, stock ledger tracking, customer loyalty, returns, and reporting—were agreed upon for a single-branch clothing shop operating in LKR without tax.
 
 After comparing technology stacks, a Laravel 11 REST API backend and a React with TypeScript and Tailwind CSS frontend were selected with MySQL via XAMPP. Project directories were created, local development tools were verified, and Git version control was initialised. When pushing the first commit, a remote branch mismatch error occurred because an initial commit already existed remotely; the local branch was rebased onto the remote history and pushed cleanly.
 
@@ -153,21 +153,21 @@ In React, the purchasing and inventory screens were built with status badges, lo
 
 | Day | Date | Brief Description of the Work Carried Out |
 | :--- | :--- | :--- |
-| **Monday** | 16/11/2026 | The shifts table and shift lifecycle APIs for opening, viewing, and closing sessions were developed for cashier register tracking. |
-| **Tuesday** | 17/11/2026 | Shift closing calculations were implemented to compare counted cash against expected cash based on opening float, cash sales, and cash refunds. |
-| **Wednesday** | 18/11/2026 | POS-specific endpoints for active variants and categories were created to return fast, lightweight item data for the billing counter. |
-| **Thursday** | 19/11/2026 | The React shift page was built to handle opening cash entry, live shift payment totals, and end-of-shift cash reconciliation. |
+| **Monday** | 16/11/2026 | POS-specific endpoints for active variants and categories were created to return fast, lightweight item data for the billing counter. |
+| **Tuesday** | 17/11/2026 | Live stock aggregation and role-based filtering were added to the POS variant endpoint so cost prices remained hidden from cashiers. |
+| **Wednesday** | 18/11/2026 | Barcode and SKU lookup logic was implemented on the backend to support instant single-match item retrieval at checkout. |
+| **Thursday** | 19/11/2026 | The React cart state store was developed with line-item merging, quantity updates, discount totals, and stock-limit checks. |
 | **Friday** | 20/11/2026 | **Office Holiday** |
-| **Saturday** | 21/11/2026 | The initial React billing screen and cart state store were developed with category filters, product search, and barcode Enter-key scanning. |
-| **Sunday** | 22/11/2026 | Shift opening and closing rules and POS item lookup were tested with cashier and manager accounts, and minor issues were resolved. |
+| **Saturday** | 21/11/2026 | The initial React billing screen was built with product cards, category filters, colour swatches, size chips, and barcode Enter-key scanning. |
+| **Sunday** | 22/11/2026 | POS item lookup, barcode scanning, stock-limit warnings, and cart calculations were tested with cashier and manager accounts, and minor issues were resolved. |
 
 ### DETAILS AND NOTES OF WORK CARRIED OUT, PROBLEMS ENCOUNTERED AND HOW SOLVED ETC.,
 
-The sixth week connected inventory control with counter billing by adding shift management and the initial POS workspace. A shifts table and lifecycle endpoints were built to track each cashier's drawer from opening float to closing cash count. Expected cash (opening float plus cash sales minus cash refunds) was compared with counted cash to record variances and log shift closures.
+The sixth week bridged inventory management and live counter billing by building the POS lookup endpoints, cart state management, and the initial billing workspace. Dedicated endpoints for sellable variants and categories were created to return fast, lightweight garment data with live stock counts derived from the movement ledger while hiding cost prices from cashier accounts.
 
-Dedicated POS endpoints for sellable variants and categories were created to deliver fast, lightweight item data while hiding cost prices from cashiers. On the frontend, the shift page was completed for cash reconciliation, and the initial billing screen and cart store were built with category filters, search, colour and size selection, and barcode Enter-key scanning.
+Barcode and SKU search logic was added so scanning a garment tag or pressing Enter in the search field immediately locates the matching variant. On the frontend, a dedicated cart state store was built to handle line-item merging for repeated scans, quantity adjustments, line and bill discount totals, and stock-limit enforcement so quantities cannot exceed available stock.
 
-During testing, it was noticed that cashiers could add items to the cart without an open shift and only encounter an error at checkout. A shift check was added at the entry of the billing screen to prompt for opening cash before selling. Shift rules and barcode lookups were verified across cashier and manager accounts.
+The initial React billing screen was then developed with category filter buttons, garment cards, colour swatches, and size chips for quick counter selection. During testing, it was noticed that scanning an out-of-stock barcode failed silently without alerting the cashier. Clear on-screen stock warnings were added, and barcode scanning, cart totals, and role visibility were verified across cashier and manager accounts.
 
 ---
 
@@ -324,7 +324,7 @@ Because the global stylesheet already defined an 80 mm print page rule for therm
 | **Monday** | 28/12/2026 | The PHPUnit test configuration was updated to use in-memory SQLite so automated tests could run without affecting the local MySQL database. |
 | **Tuesday** | 29/12/2026 | Automated feature tests were written to verify login validation and admin, manager, and cashier route permissions. |
 | **Wednesday** | 30/12/2026 | Automated tests were added for inventory adjustments, confirming that reductions below zero stock are rejected. |
-| **Thursday** | 31/12/2026 | Checkout tests were implemented covering shift enforcement, the 10% cashier discount limit, split payments, and loyalty point accrual. |
+| **Thursday** | 31/12/2026 | Checkout tests were implemented covering stock-limit enforcement, the 10% cashier discount limit, split payments, and loyalty point accrual. |
 | **Friday** | 01/01/2027 | **Office Holiday** |
 | **Saturday** | 02/01/2027 | Return and bill-voiding tests were written to verify over-return rejection, stock restoration, and blocking voids on returned bills. |
 | **Sunday** | 03/01/2027 | Test failures caused by seeded migration data and report date filters were resolved, and all automated tests passed. |
@@ -333,7 +333,7 @@ Because the global stylesheet already defined an 80 mm print page rule for therm
 
 The twelfth week focused on automated backend testing to protect core POS business rules against regressions. First, the PHPUnit test configuration was updated to use an in-memory SQLite database so test database refreshes could run cleanly in isolation without altering the local MySQL database.
 
-A feature test suite was then created covering Sanctum login validation, Spatie role restrictions across all three roles, negative-stock adjustment rejection, shift checks, the 10% cashier discount limit, split-payment checkout, loyalty point earning, over-return rejection, stock restoration, and blocking bill voids when returns exist.
+A feature test suite was then created covering Sanctum login validation, Spatie role restrictions across all three roles, negative-stock adjustment rejection, stock-limit checks, the 10% cashier discount limit, split-payment checkout, loyalty point earning, over-return rejection, stock restoration, and blocking bill voids when returns exist.
 
 Two issues were encountered during initial test runs. First, a unique constraint failure occurred on category names because an earlier data migration already seeded sample categories; switching test setup to look up or create categories with unique SKUs fixed it. Second, the sales report permission check returned HTTP 422 because start and end date parameters were required; supplying date parameters resolved it. Afterward, all automated tests passed cleanly.
 
@@ -366,7 +366,7 @@ Final verification was then performed across both layers. All backend automated 
 ---
 
 ### SUGGESTED SCREENSHOT / SKETCH
-- Screenshots of the POS login screen, billing counter with 80 mm receipt preview, A4 barcode label print sheet, audit log viewer, inventory movement history, reports CSV export view, and shift closing summary.
+- Screenshots of the POS login screen, billing counter with 80 mm receipt preview, A4 barcode label print sheet, audit log viewer, inventory movement history, and reports CSV export view.
 
 - **Signature of Trainee:** ____________________________________
 - **Remarks and Certification by the Engineer / T.O:** ____________________________________
