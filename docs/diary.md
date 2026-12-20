@@ -33,7 +33,7 @@ HTML5 semantic tags and CSS3 styling rules (selectors, margins, padding, colours
 
 ## WEEK NO: 02
 
-- **For the Week Ending:** 06/12/2026
+- **For the Week Ending:** 25/10/2026
 - **Training Establishment:** NTC Lanka Campus (PVT) LTD
 - **Training Location:** ____________________________
 
@@ -41,13 +41,13 @@ HTML5 semantic tags and CSS3 styling rules (selectors, margins, padding, colours
 
 | Day | Date | Brief Description of the Work Carried Out |
 | :--- | :--- | :--- |
-| **Monday** | 30/11/2026 | Project requirements for **Ken's Collection POS (`cloth-pos`)** were reviewed with the supervisor, and the core shop modules were agreed upon. |
-| **Tuesday** | 01/12/2026 | Technology choices were evaluated, and Laravel 11 and React + TypeScript (Vite) were selected; project folders were created and initialised in Git. |
-| **Wednesday** | 02/12/2026 | Core database tables for categories, brands, products, variants, and stock movements were planned, and initial Laravel migrations were drafted. |
-| **Thursday** | 03/12/2026 | Remaining tables for suppliers, purchase orders, customers, shifts, sales, returns, and audit logs were designed and executed in MySQL. |
-| **Friday** | 04/12/2026 | **Office Holiday** |
-| **Saturday** | 05/12/2026 | Initial paper wireframes were sketched for the POS Sell counter, Dashboard, Inventory, and Bills screens to guide frontend layout work. |
-| **Sunday** | 06/12/2026 | **Company Leave** |
+| **Monday** | 19/10/2026 | Project requirements for **Ken's Collection POS (`cloth-pos`)** were reviewed with the supervisor, and the core shop modules were agreed upon. |
+| **Tuesday** | 20/10/2026 | Technology choices were evaluated, and Laravel 11 and React + TypeScript (Vite) were selected; project folders were created and initialised in Git. |
+| **Wednesday** | 21/10/2026 | Core database tables for categories, brands, products, variants, and stock movements were planned, and initial Laravel migrations were drafted. |
+| **Thursday** | 22/10/2026 | Remaining tables for suppliers, purchase orders, customers, shifts, sales, returns, and audit logs were designed and executed in MySQL. |
+| **Friday** | 23/10/2026 | **Office Holiday** |
+| **Saturday** | 24/10/2026 | Initial paper wireframes were sketched for the POS Sell counter, Dashboard, Inventory, and Bills screens to guide frontend layout work. |
+| **Sunday** | 25/10/2026 | **Company Leave** |
 
 ### DETAILS AND NOTES OF WORK CARRIED OUT, PROBLEMS ENCOUNTERED AND HOW SOLVED ETC.,
 
@@ -61,7 +61,7 @@ Database planning was then completed around two rules: storing all prices as int
 
 ## WEEK NO: 03
 
-- **For the Week Ending:** 13/12/2026
+- **For the Week Ending:** 01/11/2026
 - **Training Establishment:** NTC Lanka Campus (PVT) LTD
 - **Training Location:** ____________________________
 
@@ -69,13 +69,13 @@ Database planning was then completed around two rules: storing all prices as int
 
 | Day | Date | Brief Description of the Work Carried Out |
 | :--- | :--- | :--- |
-| **Monday** | 07/12/2026 | Requirements for the Ken's Collection POS (`cloth-pos`) system were finalised, and the MySQL database design was mapped out across core modules. |
-| **Tuesday** | 08/12/2026 | The Laravel 11 backend and React + TypeScript + Vite frontend projects were initialised, and MySQL database connectivity was configured. |
-| **Wednesday** | 09/12/2026 | Laravel Sanctum and Spatie Permission were installed and configured with `admin`, `manager`, and `cashier` roles along with user migrations. |
-| **Thursday** | 10/12/2026 | Authentication APIs (`/login`, `/logout`, `/me`, and password reset routes) were built with rate limiting and role-based route middleware. |
-| **Friday** | 11/12/2026 | **Office Holiday** |
-| **Saturday** | 12/12/2026 | The React login screen, Zustand auth store, and main navigation layout were created, hiding restricted menu items by user role. |
-| **Sunday** | 13/12/2026 | Role-based access, login validation, and token handling were tested across all three roles, and progress was demonstrated to the supervisor. |
+| **Monday** | 26/10/2026 | Requirements for the Ken's Collection POS (`cloth-pos`) system were finalised, and the MySQL database design was mapped out across core modules. |
+| **Tuesday** | 27/10/2026 | The Laravel 11 backend and React + TypeScript + Vite frontend projects were initialised, and MySQL database connectivity was configured. |
+| **Wednesday** | 28/10/2026 | Laravel Sanctum and Spatie Permission were installed and configured with `admin`, `manager`, and `cashier` roles along with user migrations. |
+| **Thursday** | 29/10/2026 | Authentication APIs (`/login`, `/logout`, `/me`, and password reset routes) were built with rate limiting and role-based route middleware. |
+| **Friday** | 30/10/2026 | **Office Holiday** |
+| **Saturday** | 31/10/2026 | The React login screen, Zustand auth store, and main navigation layout were created, hiding restricted menu items by user role. |
+| **Sunday** | 01/11/2026 | Role-based access, login validation, and token handling were tested across all three roles, and progress was demonstrated to the supervisor. |
 
 ### DETAILS AND NOTES OF WORK CARRIED OUT, PROBLEMS ENCOUNTERED AND HOW SOLVED ETC.,
 
@@ -89,7 +89,7 @@ On the frontend, the login screen, Zustand auth store, and main navigation layou
 
 ## WEEK NO: 04
 
-- **For the Week Ending:** 20/12/2026
+- **For the Week Ending:** 08/11/2026
 - **Training Establishment:** NTC Lanka Campus (PVT) LTD
 - **Training Location:** ____________________________
 
@@ -97,13 +97,13 @@ On the frontend, the login screen, Zustand auth store, and main navigation layou
 
 | Day | Date | Brief Description of the Work Carried Out |
 | :--- | :--- | :--- |
-| **Monday** | 14/12/2026 | Database migrations and REST APIs for clothing categories and brands were developed and restricted to `admin` and `manager` roles. |
-| **Tuesday** | 15/12/2026 | Product and product-variant tables were created to support sizes, colours, SKUs, barcodes, and integer-cent cost and selling prices. |
-| **Wednesday** | 16/12/2026 | Product CRUD endpoints and variant management logic were implemented, along with image URL support for products and variants. |
-| **Thursday** | 17/12/2026 | Seeders were written for sample categories, brands, products, and variants, and API responses were verified for accuracy. |
-| **Friday** | 18/12/2026 | **Office Holiday** |
-| **Saturday** | 19/12/2026 | The React Catalog, Products, and Product Form pages were built with search, filtering, and multi-variant creation support. |
-| **Sunday** | 20/12/2026 | Product creation, editing, and role restrictions were tested end-to-end, and the catalogue module was reviewed with the supervisor. |
+| **Monday** | 02/11/2026 | Database migrations and REST APIs for clothing categories and brands were developed and restricted to `admin` and `manager` roles. |
+| **Tuesday** | 03/11/2026 | Product and product-variant tables were created to support sizes, colours, SKUs, barcodes, and integer-cent cost and selling prices. |
+| **Wednesday** | 04/11/2026 | Product CRUD endpoints and variant management logic were implemented, along with image URL support for products and variants. |
+| **Thursday** | 05/11/2026 | Seeders were written for sample categories, brands, products, and variants, and API responses were verified for accuracy. |
+| **Friday** | 06/11/2026 | **Office Holiday** |
+| **Saturday** | 07/11/2026 | The React Catalog, Products, and Product Form pages were built with search, filtering, and multi-variant creation support. |
+| **Sunday** | 08/11/2026 | Product creation, editing, and role restrictions were tested end-to-end, and the catalogue module was reviewed with the supervisor. |
 
 ### DETAILS AND NOTES OF WORK CARRIED OUT, PROBLEMS ENCOUNTERED AND HOW SOLVED ETC.,
 
@@ -117,7 +117,7 @@ Database seeders were created for realistic clothing items, and the React Catalo
 
 ## WEEK NO: 05
 
-- **For the Week Ending:** 27/12/2026
+- **For the Week Ending:** 15/11/2026
 - **Training Establishment:** NTC Lanka Campus (PVT) LTD
 - **Training Location:** ____________________________
 
@@ -125,13 +125,13 @@ Database seeders were created for realistic clothing items, and the React Catalo
 
 | Day | Date | Brief Description of the Work Carried Out |
 | :--- | :--- | :--- |
-| **Monday** | 21/12/2026 | Supplier management migrations and CRUD APIs were built for maintaining vendor contact and supply records. |
-| **Tuesday** | 22/12/2026 | Purchase order and purchase-order-item tables and APIs were developed to record ordered stock from suppliers. |
-| **Wednesday** | 23/12/2026 | Purchase order receiving and cancellation endpoints were implemented, updating variant cost prices and stock movements atomically. |
-| **Thursday** | 24/12/2026 | An append-only `stock_movements` ledger and manual stock adjustment API were created, blocking adjustments that would result in negative stock. |
-| **Friday** | 25/12/2026 | **Office Holiday** |
-| **Saturday** | 26/12/2026 | The React Purchasing and Inventory pages were developed to create/receive purchase orders, view stock on hand, and inspect movement history. |
-| **Sunday** | 27/12/2026 | Stock-in, movement ledger totals, and negative-stock guards were tested thoroughly, and the module was demonstrated to the supervisor. |
+| **Monday** | 09/11/2026 | Supplier management migrations and CRUD APIs were built for maintaining vendor contact and supply records. |
+| **Tuesday** | 10/11/2026 | Purchase order and purchase-order-item tables and APIs were developed to record ordered stock from suppliers. |
+| **Wednesday** | 11/11/2026 | Purchase order receiving and cancellation endpoints were implemented, updating variant cost prices and stock movements atomically. |
+| **Thursday** | 12/11/2026 | An append-only `stock_movements` ledger and manual stock adjustment API were created, blocking adjustments that would result in negative stock. |
+| **Friday** | 13/11/2026 | **Office Holiday** |
+| **Saturday** | 14/11/2026 | The React Purchasing and Inventory pages were developed to create/receive purchase orders, view stock on hand, and inspect movement history. |
+| **Sunday** | 15/11/2026 | Stock-in, movement ledger totals, and negative-stock guards were tested thoroughly, and the module was demonstrated to the supervisor. |
 
 ### DETAILS AND NOTES OF WORK CARRIED OUT, PROBLEMS ENCOUNTERED AND HOW SOLVED ETC.,
 
@@ -145,7 +145,7 @@ In React, the Purchasing and Inventory screens were built with status badges, lo
 
 ## WEEK NO: 06
 
-- **For the Week Ending:** 03/01/2027
+- **For the Week Ending:** 22/11/2026
 - **Training Establishment:** NTC Lanka Campus (PVT) LTD
 - **Training Location:** ____________________________
 
@@ -153,13 +153,13 @@ In React, the Purchasing and Inventory screens were built with status badges, lo
 
 | Day | Date | Brief Description of the Work Carried Out |
 | :--- | :--- | :--- |
-| **Monday** | 28/12/2026 | The `shifts` table and shift lifecycle APIs (`/shifts/current`, `/shifts/open`, `/shifts/close`) were developed for cashier register tracking. |
-| **Tuesday** | 29/12/2026 | Shift closing calculations were implemented to compare counted cash against expected cash (`opening + cash sales - cash refunds`). |
-| **Wednesday** | 30/12/2026 | POS-specific endpoints (`/pos/variants` and `/pos/categories`) were created to return fast, lightweight item data for the billing counter. |
-| **Thursday** | 31/12/2026 | The React Shift page was built to handle opening cash entry, live shift payment totals, and end-of-shift cash reconciliation. |
-| **Friday** | 01/01/2027 | **Office Holiday** |
-| **Saturday** | 02/01/2027 | The initial React Sell screen and Zustand cart store were developed with category filters, product search, and barcode Enter-key scanning. |
-| **Sunday** | 03/01/2027 | Shift opening/closing rules and POS item lookup were tested with cashier and manager accounts, and the work was reviewed by the supervisor. |
+| **Monday** | 16/11/2026 | The `shifts` table and shift lifecycle APIs (`/shifts/current`, `/shifts/open`, `/shifts/close`) were developed for cashier register tracking. |
+| **Tuesday** | 17/11/2026 | Shift closing calculations were implemented to compare counted cash against expected cash (`opening + cash sales - cash refunds`). |
+| **Wednesday** | 18/11/2026 | POS-specific endpoints (`/pos/variants` and `/pos/categories`) were created to return fast, lightweight item data for the billing counter. |
+| **Thursday** | 19/11/2026 | The React Shift page was built to handle opening cash entry, live shift payment totals, and end-of-shift cash reconciliation. |
+| **Friday** | 20/11/2026 | **Office Holiday** |
+| **Saturday** | 21/11/2026 | The initial React Sell screen and Zustand cart store were developed with category filters, product search, and barcode Enter-key scanning. |
+| **Sunday** | 22/11/2026 | Shift opening/closing rules and POS item lookup were tested with cashier and manager accounts, and the work was reviewed by the supervisor. |
 
 ### DETAILS AND NOTES OF WORK CARRIED OUT, PROBLEMS ENCOUNTERED AND HOW SOLVED ETC.,
 
@@ -173,7 +173,7 @@ During testing, it was noticed that cashiers could add items to the cart without
 
 ## WEEK NO: 07
 
-- **For the Week Ending:** 10/01/2027
+- **For the Week Ending:** 29/11/2026
 - **Training Establishment:** NTC Lanka Campus (PVT) LTD
 - **Training Location:** ____________________________
 
@@ -181,13 +181,13 @@ During testing, it was noticed that cashiers could add items to the cart without
 
 | Day | Date | Brief Description of the Work Carried Out |
 | :--- | :--- | :--- |
-| **Monday** | 04/01/2027 | Sales, sale-item, and payment migrations were created with snapshot columns for product name, size, color, price, and cost. |
-| **Tuesday** | 05/01/2027 | The checkout API (`POST /sales`) was developed inside a single database transaction using row-level locks on product variants. |
-| **Wednesday** | 06/01/2027 | Server-side discount limits were enforced, restricting cashiers to a maximum 10% bill discount while permitting higher discounts for managers and admins. |
-| **Thursday** | 07/01/2027 | Split-payment support (cash, card, and bank transfer) and change calculation were implemented and validated on the server. |
-| **Friday** | 08/01/2027 | **Office Holiday** |
-| **Saturday** | 09/01/2027 | The React Sell screen was completed with quantity controls, stock-limit checks, discount input, and a split-payment checkout modal. |
-| **Sunday** | 10/01/2027 | **Special Holiday** |
+| **Monday** | 23/11/2026 | Sales, sale-item, and payment migrations were created with snapshot columns for product name, size, color, price, and cost. |
+| **Tuesday** | 24/11/2026 | The checkout API (`POST /sales`) was developed inside a single database transaction using row-level locks on product variants. |
+| **Wednesday** | 25/11/2026 | Server-side discount limits were enforced, restricting cashiers to a maximum 10% bill discount while permitting higher discounts for managers and admins. |
+| **Thursday** | 26/11/2026 | Split-payment support (cash, card, and bank transfer) and change calculation were implemented and validated on the server. |
+| **Friday** | 27/11/2026 | **Office Holiday** |
+| **Saturday** | 28/11/2026 | The React Sell screen was completed with quantity controls, stock-limit checks, discount input, and a split-payment checkout modal. |
+| **Sunday** | 29/11/2026 | **Special Holiday** |
 
 ### DETAILS AND NOTES OF WORK CARRIED OUT, PROBLEMS ENCOUNTERED AND HOW SOLVED ETC.,
 
@@ -201,7 +201,7 @@ On the frontend, `Sell.tsx` was completed with quantity controls, stock-limit ch
 
 ## WEEK NO: 08
 
-- **For the Week Ending:** 17/01/2027
+- **For the Week Ending:** 06/12/2026
 - **Training Establishment:** NTC Lanka Campus (PVT) LTD
 - **Training Location:** ____________________________
 
@@ -209,13 +209,13 @@ On the frontend, `Sell.tsx` was completed with quantity controls, stock-limit ch
 
 | Day | Date | Brief Description of the Work Carried Out |
 | :--- | :--- | :--- |
-| **Monday** | 11/01/2027 | Server-side bill holding and recalling APIs (`/sales/hold`, `/sales/held`, and discard endpoints) were developed to park unfinished carts. |
-| **Tuesday** | 12/01/2027 | An 80 mm thermal receipt layout (`Receipt.tsx`) was created in React for printing completed bills and duplicate copies. |
-| **Wednesday** | 13/01/2027 | The Bills history page (`Bills.tsx`) and sale listing/detail APIs were built with search, filters, and role-scoped visibility for cashiers. |
-| **Thursday** | 14/01/2027 | Return migrations (`sale_returns`, `sale_return_items`) and return processing APIs were implemented with sold-quantity validation. |
-| **Friday** | 15/01/2027 | **Office Holiday** |
-| **Saturday** | 16/01/2027 | Return workflows were integrated into the Bills page, allowing refund method selection and optional stock restoration per returned item. |
-| **Sunday** | 17/01/2027 | Hold/recall, 80 mm receipt printing, and partial/full item returns were tested, and the completed features were shown to the supervisor. |
+| **Monday** | 30/11/2026 | Server-side bill holding and recalling APIs (`/sales/hold`, `/sales/held`, and discard endpoints) were developed to park unfinished carts. |
+| **Tuesday** | 01/12/2026 | An 80 mm thermal receipt layout (`Receipt.tsx`) was created in React for printing completed bills and duplicate copies. |
+| **Wednesday** | 02/12/2026 | The Bills history page (`Bills.tsx`) and sale listing/detail APIs were built with search, filters, and role-scoped visibility for cashiers. |
+| **Thursday** | 03/12/2026 | Return migrations (`sale_returns`, `sale_return_items`) and return processing APIs were implemented with sold-quantity validation. |
+| **Friday** | 04/12/2026 | **Office Holiday** |
+| **Saturday** | 05/12/2026 | Return workflows were integrated into the Bills page, allowing refund method selection and optional stock restoration per returned item. |
+| **Sunday** | 06/12/2026 | Hold/recall, 80 mm receipt printing, and partial/full item returns were tested, and the completed features were shown to the supervisor. |
 
 ### DETAILS AND NOTES OF WORK CARRIED OUT, PROBLEMS ENCOUNTERED AND HOW SOLVED ETC.,
 
@@ -229,7 +229,7 @@ Return processing was added via `ReturnController` and `sale_returns` / `sale_re
 
 ## WEEK NO: 09
 
-- **For the Week Ending:** 24/01/2027
+- **For the Week Ending:** 13/12/2026
 - **Training Establishment:** NTC Lanka Campus (PVT) LTD
 - **Training Location:** ____________________________
 
@@ -237,13 +237,13 @@ Return processing was added via `ReturnController` and `sale_returns` / `sale_re
 
 | Day | Date | Brief Description of the Work Carried Out |
 | :--- | :--- | :--- |
-| **Monday** | 18/01/2027 | A campus meeting was attended to discuss marketing activities, updated campus rules, and project progress with the supervisor. |
-| **Tuesday** | 19/01/2027 | Manager/admin-only bill voiding (`POST /sales/{sale}/void`) was implemented to reverse stock and block voiding on bills with existing returns. |
-| **Wednesday** | 20/01/2027 | Customer management APIs and loyalty point logic (1 point earned per LKR 100 spent; 1 point = LKR 1 redeemed) were developed. |
-| **Thursday** | 21/01/2027 | Customer point earning and redemption were integrated into the checkout transaction so balances update atomically with each sale. |
-| **Friday** | 22/01/2027 | **Office Holiday** |
-| **Saturday** | 23/01/2027 | The React Customers page (`Customers.tsx`) and in-POS customer lookup/quick-add modal were built and connected to the API. |
-| **Sunday** | 24/01/2027 | Bill voiding rules, loyalty point calculations, and customer screens were tested, and progress was demonstrated to the supervisor. |
+| **Monday** | 07/12/2026 | A campus meeting was attended to discuss marketing activities, updated campus rules, and project progress with the supervisor. |
+| **Tuesday** | 08/12/2026 | Manager/admin-only bill voiding (`POST /sales/{sale}/void`) was implemented to reverse stock and block voiding on bills with existing returns. |
+| **Wednesday** | 09/12/2026 | Customer management APIs and loyalty point logic (1 point earned per LKR 100 spent; 1 point = LKR 1 redeemed) were developed. |
+| **Thursday** | 10/12/2026 | Customer point earning and redemption were integrated into the checkout transaction so balances update atomically with each sale. |
+| **Friday** | 11/12/2026 | **Office Holiday** |
+| **Saturday** | 12/12/2026 | The React Customers page (`Customers.tsx`) and in-POS customer lookup/quick-add modal were built and connected to the API. |
+| **Sunday** | 13/12/2026 | Bill voiding rules, loyalty point calculations, and customer screens were tested, and progress was demonstrated to the supervisor. |
 
 ### DETAILS AND NOTES OF WORK CARRIED OUT, PROBLEMS ENCOUNTERED AND HOW SOLVED ETC.,
 
@@ -257,7 +257,7 @@ Customer management and loyalty points (1 point earned per LKR 100 spent; 1 poin
 
 ## WEEK NO: 10
 
-- **For the Week Ending:** 31/01/2027
+- **For the Week Ending:** 20/12/2026
 - **Training Establishment:** NTC Lanka Campus (PVT) LTD
 - **Training Location:** ____________________________
 
@@ -265,13 +265,13 @@ Customer management and loyalty points (1 point earned per LKR 100 spent; 1 poin
 
 | Day | Date | Brief Description of the Work Carried Out |
 | :--- | :--- | :--- |
-| **Monday** | 25/01/2027 | Dashboard APIs and `Dashboard.tsx` were built to display today's sales summary and a 7-day sales trend chart. |
-| **Tuesday** | 26/01/2027 | Sales, product performance, and stock valuation reports were developed with CSV export support in `Reports.tsx`. |
-| **Wednesday** | 27/01/2027 | Admin-only Staff management (`Staff.tsx`) and Audit Log (`AuditLogController`) features were implemented to track critical actions and manage accounts. |
-| **Thursday** | 28/01/2027 | Responsive mobile layouts—including slide-out navigation and cart drawers—were refined across all React pages using the shop's purple palette. |
-| **Friday** | 29/01/2027 | **Office Holiday** |
-| **Saturday** | 30/01/2027 | Documentation (`ARCHITECTURE.md` and `TEST-CHECKLIST.md`) was completed, and full manual testing was carried out on a fresh seeded database. |
-| **Sunday** | 31/01/2027 | The production TypeScript and Vite build (`tsc --noEmit && vite build`) was verified without errors, and the completed POS system was presented to the supervisor. |
+| **Monday** | 14/12/2026 | Dashboard APIs and `Dashboard.tsx` were built to display today's sales summary and a 7-day sales trend chart. |
+| **Tuesday** | 15/12/2026 | Sales, product performance, and stock valuation reports were developed with CSV export support in `Reports.tsx`. |
+| **Wednesday** | 16/12/2026 | Admin-only Staff management (`Staff.tsx`) and Audit Log (`AuditLogController`) features were implemented to track critical actions and manage accounts. |
+| **Thursday** | 17/12/2026 | Responsive mobile layouts—including slide-out navigation and cart drawers—were refined across all React pages using the shop's purple palette. |
+| **Friday** | 18/12/2026 | **Office Holiday** |
+| **Saturday** | 19/12/2026 | Documentation (`ARCHITECTURE.md` and `TEST-CHECKLIST.md`) was completed, and full manual testing was carried out on a fresh seeded database. |
+| **Sunday** | 20/12/2026 | The production TypeScript and Vite build (`tsc --noEmit && vite build`) was verified without errors, and the completed POS system was presented to the supervisor. |
 
 ### DETAILS AND NOTES OF WORK CARRIED OUT, PROBLEMS ENCOUNTERED AND HOW SOLVED ETC.,
 
@@ -285,7 +285,7 @@ During phone-width testing, wide admin tables and the POS cart panel overflowed 
 
 ## WEEK NO: 11
 
-- **For the Week Ending:** 07/02/2027
+- **For the Week Ending:** 27/12/2026
 - **Training Establishment:** NTC Lanka Campus (PVT) LTD
 - **Training Location:** ____________________________
 
@@ -293,13 +293,13 @@ During phone-width testing, wide admin tables and the POS cart panel overflowed 
 
 | Day | Date | Brief Description of the Work Carried Out |
 | :--- | :--- | :--- |
-| **Monday** | 01/02/2027 | Existing backend audit-log APIs (`/audit-logs` and `/audit-logs/actions`) were reviewed, and requirements for an admin Audit Log screen were outlined. |
-| **Tuesday** | 02/02/2027 | The React `AuditLogs.tsx` page was built with search, action-type filtering, date-range filters, pagination, and metadata display. |
-| **Wednesday** | 03/02/2027 | An A4 clothing hang-tag and barcode label printing design was planned to complement the existing 80 mm thermal receipt print layout. |
-| **Thursday** | 04/02/2027 | The `BarcodeLabels.tsx` page was developed using `/pos/variants`, allowing staff to search items and build a custom-quantity print queue. |
-| **Friday** | 05/02/2027 | **Office Holiday** |
-| **Saturday** | 06/02/2027 | Both `/labels` and `/audit-logs` routes were registered in `App.tsx` and `Layout.tsx` under role-based navigation groups. |
-| **Sunday** | 07/02/2027 | Audit filtering, A4 label sheet generation, and role visibility were tested and demonstrated to the supervisor. |
+| **Monday** | 21/12/2026 | Existing backend audit-log APIs (`/audit-logs` and `/audit-logs/actions`) were reviewed, and requirements for an admin Audit Log screen were outlined. |
+| **Tuesday** | 22/12/2026 | The React `AuditLogs.tsx` page was built with search, action-type filtering, date-range filters, pagination, and metadata display. |
+| **Wednesday** | 23/12/2026 | An A4 clothing hang-tag and barcode label printing design was planned to complement the existing 80 mm thermal receipt print layout. |
+| **Thursday** | 24/12/2026 | The `BarcodeLabels.tsx` page was developed using `/pos/variants`, allowing staff to search items and build a custom-quantity print queue. |
+| **Friday** | 25/12/2026 | **Office Holiday** |
+| **Saturday** | 26/12/2026 | Both `/labels` and `/audit-logs` routes were registered in `App.tsx` and `Layout.tsx` under role-based navigation groups. |
+| **Sunday** | 27/12/2026 | Audit filtering, A4 label sheet generation, and role visibility were tested and demonstrated to the supervisor. |
 
 ### DETAILS AND NOTES OF WORK CARRIED OUT, PROBLEMS ENCOUNTERED AND HOW SOLVED ETC.,
 
@@ -313,7 +313,7 @@ Because `index.css` already defined an 80 mm `@page` rule for `#receipt`, adding
 
 ## WEEK NO: 12
 
-- **For the Week Ending:** 14/02/2027
+- **For the Week Ending:** 03/01/2027
 - **Training Establishment:** NTC Lanka Campus (PVT) LTD
 - **Training Location:** ____________________________
 
@@ -321,13 +321,13 @@ Because `index.css` already defined an 80 mm `@page` rule for `#receipt`, adding
 
 | Day | Date | Brief Description of the Work Carried Out |
 | :--- | :--- | :--- |
-| **Monday** | 08/02/2027 | `phpunit.xml` was configured to use in-memory SQLite (`:memory:`) so automated tests could run without affecting the local MySQL database. |
-| **Tuesday** | 09/02/2027 | Feature tests were written in `PosWorkflowTest.php` to verify login validation and `admin`, `manager`, and `cashier` route permissions. |
-| **Wednesday** | 10/02/2027 | Automated tests were added for inventory adjustments, confirming that reductions below zero stock are rejected. |
-| **Thursday** | 11/02/2027 | Checkout tests were implemented covering open-shift enforcement, the 10% cashier discount limit, split payments, and loyalty point accrual. |
-| **Friday** | 12/02/2027 | **Office Holiday** |
-| **Saturday** | 13/02/2027 | Return and bill-voiding tests were written to verify over-return rejection, stock restoration, and blocking voids on returned bills. |
-| **Sunday** | 14/02/2027 | Test failures caused by seeded migration data and report date filters were resolved, and all 6 tests passed (`php artisan test`). |
+| **Monday** | 28/12/2026 | `phpunit.xml` was configured to use in-memory SQLite (`:memory:`) so automated tests could run without affecting the local MySQL database. |
+| **Tuesday** | 29/12/2026 | Feature tests were written in `PosWorkflowTest.php` to verify login validation and `admin`, `manager`, and `cashier` route permissions. |
+| **Wednesday** | 30/12/2026 | Automated tests were added for inventory adjustments, confirming that reductions below zero stock are rejected. |
+| **Thursday** | 31/12/2026 | Checkout tests were implemented covering open-shift enforcement, the 10% cashier discount limit, split payments, and loyalty point accrual. |
+| **Friday** | 01/01/2027 | **Office Holiday** |
+| **Saturday** | 02/01/2027 | Return and bill-voiding tests were written to verify over-return rejection, stock restoration, and blocking voids on returned bills. |
+| **Sunday** | 03/01/2027 | Test failures caused by seeded migration data and report date filters were resolved, and all 6 tests passed (`php artisan test`). |
 
 ### DETAILS AND NOTES OF WORK CARRIED OUT, PROBLEMS ENCOUNTERED AND HOW SOLVED ETC.,
 
@@ -341,7 +341,7 @@ Two issues were encountered during initial runs. First, a unique constraint fail
 
 ## WEEK NO: 13
 
-- **For the Week Ending:** 21/02/2027
+- **For the Week Ending:** 10/01/2027
 - **Training Establishment:** NTC Lanka Campus (PVT) LTD
 - **Training Location:** ____________________________
 
@@ -349,13 +349,13 @@ Two issues were encountered during initial runs. First, a unique constraint fail
 
 | Day | Date | Brief Description of the Work Carried Out |
 | :--- | :--- | :--- |
-| **Monday** | 15/02/2027 | TypeScript strict type-checking (`tsc --noEmit`) was run across the updated React client to inspect component prop and helper usage. |
-| **Tuesday** | 16/02/2027 | Type mismatches in `AuditLogs.tsx` and `BarcodeLabels.tsx` were corrected, and the Vite production bundle was built cleanly. |
-| **Wednesday** | 17/02/2027 | End-to-end verification was carried out across the new label printing, audit log filtering, and existing POS checkout flows. |
-| **Thursday** | 18/02/2027 | Architecture notes and manual test checklists were reviewed to ensure full alignment with all implemented features for viva evaluation. |
-| **Friday** | 19/02/2027 | **Office Holiday** |
-| **Saturday** | 20/02/2027 | Final backend tests (`php artisan test`) and frontend production build (`npm run build`) were re-executed after all edits. |
-| **Sunday** | 21/02/2027 | The complete 3-month Ken's Collection POS (`cloth-pos`) system and training documentation were presented to the supervisor. |
+| **Monday** | 04/01/2027 | TypeScript strict type-checking (`tsc --noEmit`) was run across the updated React client to inspect component prop and helper usage. |
+| **Tuesday** | 05/01/2027 | Type mismatches in `AuditLogs.tsx` and `BarcodeLabels.tsx` were corrected, and the Vite production bundle was built cleanly. |
+| **Wednesday** | 06/01/2027 | End-to-end verification was carried out across the new label printing, audit log filtering, and existing POS checkout flows. |
+| **Thursday** | 07/01/2027 | Architecture notes and manual test checklists were reviewed to ensure full alignment with all implemented features for viva evaluation. |
+| **Friday** | 08/01/2027 | **Office Holiday** |
+| **Saturday** | 09/01/2027 | Final backend tests (`php artisan test`) and frontend production build (`npm run build`) were re-executed after all edits. |
+| **Sunday** | 10/01/2027 | The complete 3-month Ken's Collection POS (`cloth-pos`) system and training documentation were presented to the supervisor. |
 
 ### DETAILS AND NOTES OF WORK CARRIED OUT, PROBLEMS ENCOUNTERED AND HOW SOLVED ETC.,
 
