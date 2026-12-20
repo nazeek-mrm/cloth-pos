@@ -270,16 +270,16 @@ Customer management APIs were also created with unique phone number validation, 
 | **Wednesday** | 16/12/2026 | Admin-only staff management and audit log endpoints were implemented to track critical actions and manage accounts. |
 | **Thursday** | 17/12/2026 | Responsive mobile layouts—including slide-out navigation and cart drawers—were refined across all React pages. |
 | **Friday** | 18/12/2026 | **Office Holiday** |
-| **Saturday** | 19/12/2026 | System architecture notes and manual test checklists were completed, and full manual testing was carried out on a fresh seeded database. |
-| **Sunday** | 20/12/2026 | The production TypeScript and Vite build was verified without errors, and the completed POS system was presented to the supervisor. |
+| **Saturday** | 19/12/2026 | System architecture notes and manual test checklists were prepared, and full manual testing was carried out on a fresh seeded database. |
+| **Sunday** | 20/12/2026 | The production TypeScript and Vite build was verified without errors, and the working POS system was reviewed across all modules. |
 
 ### DETAILS AND NOTES OF WORK CARRIED OUT, PROBLEMS ENCOUNTERED AND HOW SOLVED ETC.,
 
 The tenth week combined reporting, administration, responsive layout polish, and full verification. The dashboard API and interface were created to display daily sales totals, bill counts, items sold, profit (for managers and admins), low-stock alerts, recent bills, and a 7-day trend chart. Dedicated reporting endpoints and screens were also built for daily sales, best-selling products, and stock valuation with UTF-8 CSV exports.
 
-Admin-only staff management and backend audit log endpoints were completed so owners can add or deactivate staff accounts and track sensitive actions such as price updates, stock adjustments, voids, returns, and purchase orders.
+Admin-only staff management and backend audit log endpoints were built so owners can add or deactivate staff accounts and track sensitive actions such as price updates, stock adjustments, voids, returns, and purchase orders.
 
-During phone-width testing, wide admin tables and the POS cart panel overflowed horizontally. Slide-out drawers were added for mobile navigation and the cart, and tables were placed in scrollable containers. Finally, architecture notes and manual test checklists were documented, every checklist item was verified on a freshly seeded database, the TypeScript and Vite production build succeeded without errors, and the POS milestone was demonstrated to the supervisor.
+During phone-width testing, wide admin tables and the POS cart panel overflowed horizontally. Slide-out drawers were added for mobile navigation and the cart, and tables were placed in scrollable containers. Finally, architecture notes and manual test checklists were documented, every checklist item was verified on a freshly seeded database, the TypeScript and Vite production build succeeded without errors, and the working POS milestone was verified end-to-end.
 
 ---
 
