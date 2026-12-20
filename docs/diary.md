@@ -153,21 +153,21 @@ In React, the purchasing and inventory screens were built with status badges, lo
 
 | Day | Date | Brief Description of the Work Carried Out |
 | :--- | :--- | :--- |
-| **Monday** | 16/11/2026 | POS-specific endpoints for active variants and categories were created to return fast, lightweight item data for the billing counter. |
-| **Tuesday** | 17/11/2026 | Live stock aggregation and role-based filtering were added to the POS variant endpoint so cost prices remained hidden from cashiers. |
-| **Wednesday** | 18/11/2026 | Barcode and SKU lookup logic was implemented on the backend to support instant single-match item retrieval at checkout. |
-| **Thursday** | 19/11/2026 | The React cart state store was developed with line-item merging, quantity updates, discount totals, and stock-limit checks. |
+| **Monday** | 16/11/2026 | Simple product and category list APIs were created for the counter screen so items could load quickly. |
+| **Tuesday** | 17/11/2026 | Available stock counts were added to the counter item list, and cost prices were hidden from cashier accounts. |
+| **Wednesday** | 18/11/2026 | Item search by product name, SKU, and barcode was added so cashiers could find clothes quickly. |
+| **Thursday** | 19/11/2026 | A shopping cart was created in React to add items, change quantities, remove items, and calculate bill totals. |
 | **Friday** | 20/11/2026 | **Office Holiday** |
-| **Saturday** | 21/11/2026 | The initial React billing screen was built with product cards, category filters, colour swatches, size chips, and barcode Enter-key scanning. |
-| **Sunday** | 22/11/2026 | POS item lookup, barcode scanning, stock-limit warnings, and cart calculations were tested with cashier and manager accounts, and minor issues were resolved. |
+| **Saturday** | 21/11/2026 | The first billing screen was designed with product cards, category buttons, colour and size options, and a barcode search box. |
+| **Sunday** | 22/11/2026 | Product search, barcode scanning, and cart totals were tested with cashier and manager accounts, and minor issues were fixed. |
 
 ### DETAILS AND NOTES OF WORK CARRIED OUT, PROBLEMS ENCOUNTERED AND HOW SOLVED ETC.,
 
-The sixth week bridged inventory management and live counter billing by building the POS lookup endpoints, cart state management, and the initial billing workspace. Dedicated endpoints for sellable variants and categories were created to return fast, lightweight garment data with live stock counts derived from the movement ledger while hiding cost prices from cashier accounts.
+The sixth week focused on preparing the billing counter screen and shopping cart for daily sales. Simple backend APIs were created to send active clothing items, categories, selling prices, and available stock counts to the counter screen. Cost prices were hidden from cashier accounts so only selling prices were visible during billing.
 
-Barcode and SKU search logic was added so scanning a garment tag or pressing Enter in the search field immediately locates the matching variant. On the frontend, a dedicated cart state store was built to handle line-item merging for repeated scans, quantity adjustments, line and bill discount totals, and stock-limit enforcement so quantities cannot exceed available stock.
+Search by product name, SKU, and barcode was added so cashiers could find garments quickly or scan a barcode and press Enter to add an item. A shopping cart was then built in React to hold selected items, increase or decrease quantities, remove items, and update the subtotal and total automatically. Stock checks were also included so cashiers could not add more units than what was available in stock.
 
-The initial React billing screen was then developed with category filter buttons, garment cards, colour swatches, and size chips for quick counter selection. During testing, it was noticed that scanning an out-of-stock barcode failed silently without alerting the cashier. Clear on-screen stock warnings were added, and barcode scanning, cart totals, and role visibility were verified across cashier and manager accounts.
+Next, the initial billing screen layout was created with product cards, category filter buttons, and colour and size buttons for each garment. During testing, it was noticed that scanning an out-of-stock item did not show a clear warning. A simple alert message was added on screen, and product search, barcode scanning, and cart calculations were verified using both cashier and manager accounts.
 
 ---
 
