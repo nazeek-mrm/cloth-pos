@@ -237,21 +237,21 @@ Return processing was added through dedicated return endpoints and database tabl
 
 | Day | Date | Brief Description of the Work Carried Out |
 | :--- | :--- | :--- |
-| **Monday** | 07/12/2026 | A campus meeting was attended to discuss marketing activities, updated campus rules, and project progress with the supervisor. |
+| **Monday** | 07/12/2026 | Previous completed modules and interface layouts were reviewed, and usability improvements were made including holding the bank transfer option while keeping it easy to re-add alongside cash on delivery. |
 | **Tuesday** | 08/12/2026 | Manager and admin-only bill voiding was implemented to reverse stock and block voiding on bills with existing returns. |
 | **Wednesday** | 09/12/2026 | Customer management APIs and loyalty point logic (1 point earned per LKR 100 spent; 1 point = LKR 1 redeemed) were developed. |
 | **Thursday** | 10/12/2026 | Customer point earning and redemption were integrated into the checkout transaction so balances update atomically with each sale. |
 | **Friday** | 11/12/2026 | **Office Holiday** |
 | **Saturday** | 12/12/2026 | The React customers page and in-POS customer lookup and quick-add modal were built and connected to the API. |
-| **Sunday** | 13/12/2026 | Bill voiding rules, loyalty point calculations, and customer screens were tested, and progress was demonstrated to the supervisor. |
+| **Sunday** | 13/12/2026 | Bill voiding rules, loyalty point calculations, and customer screens were tested, and minor usability issues were resolved. |
 
 ### DETAILS AND NOTES OF WORK CARRIED OUT, PROBLEMS ENCOUNTERED AND HOW SOLVED ETC.,
 
-The ninth week began with a general campus meeting covering marketing activities, updated campus rules, and a project progress review with the supervisor. Afterward, bill voiding and customer loyalty features were implemented.
+The ninth week began with a thorough checkup of previously completed modules and interface layouts, focusing on modifying the previous interface for better usability. To keep counter billing fast and clear, the bank transfer option was held back from the active counter payment view, while the underlying payment structure was kept flexible so bank transfer could be easily enabled again alongside cash on delivery whenever needed by customers.
 
-Bill voiding was restricted to manager and admin roles with a required reason. Inside a locked database transaction, voiding restores sold quantities via positive void entries in the stock movement ledger, reverses loyalty points, marks the bill as voided, and logs an audit entry. Validation was added to reject voiding any bill that already has recorded returns.
+Manager and admin-only bill voiding was then implemented with a required reason. Inside a locked database transaction, voiding restores sold quantities via positive void entries in the stock movement ledger, reverses loyalty points, marks the bill as voided, and logs an audit entry. Validation was added to reject voiding any bill that already has recorded returns.
 
-Customer management and loyalty points (1 point earned per LKR 100 spent; 1 point = LKR 1 redeemed) were integrated into the checkout service. During testing, an edge case was found where redeeming points reduced the payable total, requiring newly earned points to be calculated afterward. The server calculation was updated to compute earned points on the net paid total while preventing negative balances. The customers page and in-POS customer picker were completed, tested, and demonstrated to the supervisor.
+Customer management and loyalty points (1 point earned per LKR 100 spent; 1 point = LKR 1 redeemed) were integrated into the checkout service. During testing, an edge case was found where redeeming points reduced the payable total, requiring newly earned points to be calculated afterward. The server calculation was updated to compute earned points on the net paid total while preventing negative balances. The customers page and in-POS customer picker were completed, tested, and verified.
 
 ---
 
