@@ -182,20 +182,20 @@ Next, the initial billing screen layout was created with product cards, category
 | Day | Date | Brief Description of the Work Carried Out |
 | :--- | :--- | :--- |
 | **Monday** | 23/11/2026 | Sales, sale-item, and payment migrations were created with snapshot columns for product name, size, colour, price, and cost. |
-| **Tuesday** | 24/11/2026 | The counter checkout API was developed inside a single database transaction using row-level locks on product variants. |
-| **Wednesday** | 25/11/2026 | Server-side discount limits were enforced, restricting cashiers to a maximum 10% bill discount while permitting higher discounts for managers and admins. |
-| **Thursday** | 26/11/2026 | Split-payment support across cash, card, and bank transfer and change calculation were implemented and validated on the server. |
+| **Tuesday** | 24/11/2026 | **Il Full Moon Poya Day** |
+| **Wednesday** | 25/11/2026 | The counter checkout API was developed inside a single database transaction using row-level locks on product variants. |
+| **Thursday** | 26/11/2026 | Server-side discount limits (10% cashier cap) and payment validation with cash balance calculation were implemented. |
 | **Friday** | 27/11/2026 | **Office Holiday** |
-| **Saturday** | 28/11/2026 | The React billing screen was completed with quantity controls, stock-limit checks, discount input, and a split-payment checkout modal. |
-| **Sunday** | 29/11/2026 | **Special Holiday** |
+| **Saturday** | 28/11/2026 | The React billing screen was completed with quantity controls, stock-limit checks, discount input, and a payment checkout modal. |
+| **Sunday** | 29/11/2026 | Checkout transactions, discount limits, stock deductions, and payment calculations were tested end-to-end, and minor issues were resolved. |
 
 ### DETAILS AND NOTES OF WORK CARRIED OUT, PROBLEMS ENCOUNTERED AND HOW SOLVED ETC.,
 
 Core counter checkout functionality was built during the seventh week. Sales, sale-item, and payment tables were created with immutable snapshot columns (product name, size, colour, SKU, unit price, and unit cost) so past bills and profit figures remain accurate even if catalogue prices change later.
 
-All pricing, stock validation, discount checks, and totals were calculated on the server inside the checkout service. Saving the sale header, line snapshots, payment rows, sequential invoice number, and negative stock movement entries was wrapped in one database transaction using row-level locking on variant records to prevent concurrent overselling. Cashiers were restricted to a maximum 10% discount while managers and admins were allowed higher discounts, and split payments across cash, card, and bank transfer were validated so change is deducted only from cash.
+All pricing, stock validation, discount checks, and totals were calculated on the server inside the checkout service. Saving the sale header, line snapshots, payment rows, sequential invoice number, and negative stock movement entries was wrapped in one database transaction using row-level locking on variant records to prevent concurrent overselling. Cashiers were restricted to a maximum 10% discount while managers and admins were allowed higher discounts, and payment totals and cash balance calculations were validated on the server.
 
-On the frontend, the billing screen was completed with quantity controls, stock-limit checks, discount inputs, and a checkout modal. While testing discount rules, cashiers exceeding 10% initially saw a generic error; clear role-aware validation messages were added to both the API and checkout modal. Receipt printing and bill holding were scheduled for the following week due to the special holiday.
+On the frontend, the billing screen was completed with quantity controls, stock-limit checks, discount inputs, and a clean payment modal showing received cash, product cash, and balance. While testing discount rules, cashiers exceeding 10% initially saw a generic error; clear role-aware validation messages were added to both the API and checkout modal. End-to-end checkout, stock deduction, and balance calculations were verified across user roles.
 
 ---
 
