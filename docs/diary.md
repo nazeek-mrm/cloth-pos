@@ -102,8 +102,8 @@ On the frontend, the login screen, authentication store, and shared navigation l
 | **Wednesday** | 04/11/2026 | Product CRUD endpoints and variant management logic were implemented, along with image URL support for products and variants. |
 | **Thursday** | 05/11/2026 | Database seeders were written for sample categories, brands, products, and variants, and API responses were verified for accuracy. |
 | **Friday** | 06/11/2026 | **Office Holiday** |
-| **Saturday** | 07/11/2026 | The React catalogue, products list, and product form pages were built with search, filtering, and multi-variant creation support. |
-| **Sunday** | 08/11/2026 | Product creation, editing, and role restrictions were tested end-to-end, and the catalogue module was reviewed with the supervisor. |
+| **Saturday** | 07/11/2026 | The React catalogue, products list, and product form pages were built with search, filtering, and multi-variant support, and tested across user roles. |
+| **Sunday** | 08/11/2026 | **Deepavali Festival Holiday** |
 
 ### DETAILS AND NOTES OF WORK CARRIED OUT, PROBLEMS ENCOUNTERED AND HOW SOLVED ETC.,
 
