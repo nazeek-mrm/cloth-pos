@@ -159,7 +159,7 @@ In React, the purchasing and inventory screens were built with status badges, lo
 | **Thursday** | 19/11/2026 | The React shift page was built to handle opening cash entry, live shift payment totals, and end-of-shift cash reconciliation. |
 | **Friday** | 20/11/2026 | **Office Holiday** |
 | **Saturday** | 21/11/2026 | The initial React billing screen and cart state store were developed with category filters, product search, and barcode Enter-key scanning. |
-| **Sunday** | 22/11/2026 | Shift opening and closing rules and POS item lookup were tested with cashier and manager accounts, and the work was reviewed by the supervisor. |
+| **Sunday** | 22/11/2026 | Shift opening and closing rules and POS item lookup were tested with cashier and manager accounts, and minor issues were resolved. |
 
 ### DETAILS AND NOTES OF WORK CARRIED OUT, PROBLEMS ENCOUNTERED AND HOW SOLVED ETC.,
 
@@ -167,7 +167,7 @@ The sixth week connected inventory control with counter billing by adding shift 
 
 Dedicated POS endpoints for sellable variants and categories were created to deliver fast, lightweight item data while hiding cost prices from cashiers. On the frontend, the shift page was completed for cash reconciliation, and the initial billing screen and cart store were built with category filters, search, colour and size selection, and barcode Enter-key scanning.
 
-During testing, it was noticed that cashiers could add items to the cart without an open shift and only encounter an error at checkout. A shift check was added at the entry of the billing screen to prompt for opening cash before selling. Shift rules and barcode lookups were verified and demonstrated to the supervisor.
+During testing, it was noticed that cashiers could add items to the cart without an open shift and only encounter an error at checkout. A shift check was added at the entry of the billing screen to prompt for opening cash before selling. Shift rules and barcode lookups were verified across cashier and manager accounts.
 
 ---
 
