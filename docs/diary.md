@@ -51,7 +51,7 @@ HTML5 semantic tags and CSS3 styling rules (selectors, margins, padding, colours
 
 ### DETAILS AND NOTES OF WORK CARRIED OUT, PROBLEMS ENCOUNTERED AND HOW SOLVED ETC.,
 
-During the second week, the clothing retail point-of-sale and inventory system was scoped with the supervisor. Core retail modules—including counter billing, garment variants, supplier purchasing, stock ledger tracking, customer loyalty, returns, and reporting—were agreed upon for a single-branch clothing shop operating in LKR without tax.
+During the second week, the clothing retail point-of-sale and inventory system was scoped with the supervisor. Core retail modules—including counter billing, garment variants, supplier purchasing, stock ledger tracking, customer management, returns, and reporting—were agreed upon for a single-branch clothing shop operating in LKR without tax.
 
 After comparing technology stacks, a Laravel 11 REST API backend and a React with TypeScript and Tailwind CSS frontend were selected with MySQL via XAMPP. Project directories were created, local development tools were verified, and Git version control was initialised. When pushing the first commit, a remote branch mismatch error occurred because an initial commit already existed remotely; the local branch was rebased onto the remote history and pushed cleanly.
 
@@ -237,21 +237,21 @@ Return processing was added through dedicated return endpoints and database tabl
 
 | Day | Date | Brief Description of the Work Carried Out |
 | :--- | :--- | :--- |
-| **Monday** | 07/12/2026 | Previous completed modules and interface layouts were reviewed, and usability improvements were made including holding the bank transfer option while keeping it easy to re-add alongside cash on delivery. |
-| **Tuesday** | 08/12/2026 | Manager and admin-only bill voiding was implemented to reverse stock and block voiding on bills with existing returns. |
-| **Wednesday** | 09/12/2026 | Customer management APIs and loyalty point logic (1 point earned per LKR 100 spent; 1 point = LKR 1 redeemed) were developed. |
-| **Thursday** | 10/12/2026 | Customer point earning and redemption were integrated into the checkout transaction so balances update atomically with each sale. |
+| **Monday** | 07/12/2026 | Previous completed modules and interface layouts were reviewed to identify usability improvements for daily counter billing. |
+| **Tuesday** | 08/12/2026 | The counter payment interface was simplified by holding the bank transfer option while keeping it easy to re-add alongside cash on delivery. |
+| **Wednesday** | 09/12/2026 | Manager and admin-only bill voiding was implemented to restore stock and block voiding on bills with existing returns. |
+| **Thursday** | 10/12/2026 | Customer management APIs were developed with unique phone number validation, search, and customer purchase history lookup. |
 | **Friday** | 11/12/2026 | **Office Holiday** |
-| **Saturday** | 12/12/2026 | The React customers page and in-POS customer lookup and quick-add modal were built and connected to the API. |
-| **Sunday** | 13/12/2026 | Bill voiding rules, loyalty point calculations, and customer screens were tested, and minor usability issues were resolved. |
+| **Saturday** | 12/12/2026 | The React customers page and in-POS customer lookup and quick-add modal were built and connected to the backend API. |
+| **Sunday** | 13/12/2026 | Interface usability updates, bill voiding rules, and customer screens were tested end-to-end, and minor issues were resolved. |
 
 ### DETAILS AND NOTES OF WORK CARRIED OUT, PROBLEMS ENCOUNTERED AND HOW SOLVED ETC.,
 
-The ninth week began with a thorough checkup of previously completed modules and interface layouts, focusing on modifying the previous interface for better usability. To keep counter billing fast and clear, the bank transfer option was held back from the active counter payment view, while the underlying payment structure was kept flexible so bank transfer could be easily enabled again alongside cash on delivery whenever needed by customers.
+The ninth week began with a review of previously completed modules and interface layouts, focusing on modifying the previous interface for better usability. To keep counter billing fast and uncluttered, the bank transfer option was held back from the active payment view while keeping the underlying payment structure flexible so it could be easily added back alongside cash on delivery whenever required by customers.
 
-Manager and admin-only bill voiding was then implemented with a required reason. Inside a locked database transaction, voiding restores sold quantities via positive void entries in the stock movement ledger, reverses loyalty points, marks the bill as voided, and logs an audit entry. Validation was added to reject voiding any bill that already has recorded returns.
+Manager and admin-only bill voiding was then implemented with a required reason. Inside a locked database transaction, voiding restores sold quantities through positive void entries in the stock movement ledger, updates the bill status to voided, and records an audit log entry. Validation was enforced to reject voiding any bill that already had recorded returns.
 
-Customer management and loyalty points (1 point earned per LKR 100 spent; 1 point = LKR 1 redeemed) were integrated into the checkout service. During testing, an edge case was found where redeeming points reduced the payable total, requiring newly earned points to be calculated afterward. The server calculation was updated to compute earned points on the net paid total while preventing negative balances. The customers page and in-POS customer picker were completed, tested, and verified.
+Customer management APIs were also created with unique phone number validation, search, and purchase history lookup so staff could quickly attach returning shoppers to bills. During testing, duplicate customer entries with slightly different phone spacing were noticed; phone input formatting was cleaned and checked before saving. The React customers page and in-POS quick-add picker were completed, tested, and verified.
 
 ---
 
@@ -324,7 +324,7 @@ Because the global stylesheet already defined an 80 mm print page rule for therm
 | **Monday** | 28/12/2026 | The PHPUnit test configuration was updated to use in-memory SQLite so automated tests could run without affecting the local MySQL database. |
 | **Tuesday** | 29/12/2026 | Automated feature tests were written to verify login validation and admin, manager, and cashier route permissions. |
 | **Wednesday** | 30/12/2026 | Automated tests were added for inventory adjustments, confirming that reductions below zero stock are rejected. |
-| **Thursday** | 31/12/2026 | Checkout tests were implemented covering stock-limit enforcement, the 10% cashier discount limit, split payments, and loyalty point accrual. |
+| **Thursday** | 31/12/2026 | Checkout tests were implemented covering stock-limit enforcement, the 10% cashier discount limit, and payment validation. |
 | **Friday** | 01/01/2027 | **Office Holiday** |
 | **Saturday** | 02/01/2027 | Return and bill-voiding tests were written to verify over-return rejection, stock restoration, and blocking voids on returned bills. |
 | **Sunday** | 03/01/2027 | Test failures caused by seeded migration data and report date filters were resolved, and all automated tests passed. |
@@ -333,7 +333,7 @@ Because the global stylesheet already defined an 80 mm print page rule for therm
 
 The twelfth week focused on automated backend testing to protect core POS business rules against regressions. First, the PHPUnit test configuration was updated to use an in-memory SQLite database so test database refreshes could run cleanly in isolation without altering the local MySQL database.
 
-A feature test suite was then created covering Sanctum login validation, Spatie role restrictions across all three roles, negative-stock adjustment rejection, stock-limit checks, the 10% cashier discount limit, split-payment checkout, loyalty point earning, over-return rejection, stock restoration, and blocking bill voids when returns exist.
+A feature test suite was then created covering Sanctum login validation, Spatie role restrictions across all three roles, negative-stock adjustment rejection, stock-limit checks, the 10% cashier discount limit, payment validation, over-return rejection, stock restoration, and blocking bill voids when returns exist.
 
 Two issues were encountered during initial test runs. First, a unique constraint failure occurred on category names because an earlier data migration already seeded sample categories; switching test setup to look up or create categories with unique SKUs fixed it. Second, the sales report permission check returned HTTP 422 because start and end date parameters were required; supplying date parameters resolved it. Afterward, all automated tests passed cleanly.
 

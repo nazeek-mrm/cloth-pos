@@ -199,7 +199,6 @@ class OrderService
 
         $at = now();
         $invoice = SaleService::nextInvoiceNo($at);
-        $earned = $order->customer_id ? intdiv($order->subtotal, (int) config('shop.points_per_cents')) : 0;
 
         $sale = Sale::create([
             'invoice_no'    => $invoice,
@@ -213,7 +212,7 @@ class OrderService
             'total'         => $order->total,
             'paid'          => $order->total,
             'change_due'    => 0,
-            'points_earned' => $earned,
+            'points_earned' => 0,
             'points_used'   => 0,
             'note'          => "Website order {$order->order_no}",
             'completed_at'  => $at,
@@ -241,10 +240,6 @@ class OrderService
             'method' => $order->payment_method === 'bank' ? 'bank' : 'cash',
             'amount' => $order->total,
         ]);
-
-        if ($order->customer_id && $earned > 0) {
-            Customer::whereKey($order->customer_id)->increment('points', $earned);
-        }
 
         return $sale;
     }

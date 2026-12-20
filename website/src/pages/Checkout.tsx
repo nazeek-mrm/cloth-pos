@@ -89,7 +89,7 @@ export default function Checkout() {
           <section className="card p-6">
             <h2 className="font-serif text-xl font-semibold text-wine">1. Delivery Details</h2>
             <p className="mt-0.5 text-xs text-mauve">
-              Your phone number is also used to track your order and link your loyalty points.
+              Your phone number is also used to track your order.
             </p>
 
             {error && (

@@ -18,7 +18,6 @@ interface CartState {
   lines: CartLine[];
   billDiscount: number;
   customer: CustomerLite | null;
-  pointsUsed: number;
   heldId: number | null;
   /** returns an error message when the item cannot be added */
   add: (item: Omit<CartLine, 'qty' | 'discount'>) => string | null;
@@ -27,12 +26,11 @@ interface CartState {
   remove: (variantId: number) => void;
   setBillDiscount: (cents: number) => void;
   setCustomer: (c: CustomerLite | null) => void;
-  setPointsUsed: (n: number) => void;
   load: (d: { lines: CartLine[]; customer: CustomerLite | null; billDiscount: number; heldId: number }) => void;
   clear: () => void;
 }
 
-const empty = { lines: [] as CartLine[], billDiscount: 0, customer: null, pointsUsed: 0, heldId: null };
+const empty = { lines: [] as CartLine[], billDiscount: 0, customer: null, heldId: null };
 
 export const useCart = create<CartState>()(
   persist(
@@ -67,9 +65,8 @@ export const useCart = create<CartState>()(
 
       remove: (id) => set({ lines: get().lines.filter((l) => l.variantId !== id) }),
       setBillDiscount: (cents) => set({ billDiscount: Math.max(0, cents) }),
-      setCustomer: (customer) => set({ customer, pointsUsed: 0 }),
-      setPointsUsed: (n) => set({ pointsUsed: Math.max(0, n) }),
-      load: (d) => set({ lines: d.lines, customer: d.customer, billDiscount: d.billDiscount, heldId: d.heldId, pointsUsed: 0 }),
+      setCustomer: (customer) => set({ customer }),
+      load: (d) => set({ lines: d.lines, customer: d.customer, billDiscount: d.billDiscount, heldId: d.heldId }),
       clear: () => set({ ...empty }),
     }),
     { name: 'pos_cart' }
@@ -77,19 +74,17 @@ export const useCart = create<CartState>()(
 );
 
 /** Same maths the server uses (the server calculates it again and has the final say). */
-export function cartTotals(s: { lines: CartLine[]; billDiscount: number; pointsUsed: number }) {
+export function cartTotals(s: { lines: CartLine[]; billDiscount: number }) {
   const gross = s.lines.reduce((a, l) => a + l.price * l.qty, 0);
   const lineDiscounts = s.lines.reduce((a, l) => a + l.discount, 0);
   const subtotal = gross - lineDiscounts;
   const bill = Math.min(s.billDiscount, subtotal);
-  const pointsDiscount = Math.min(s.pointsUsed * 100, subtotal - bill);
   return {
     gross,
     lineDiscounts,
     subtotal,
     bill,
-    pointsDiscount,
-    total: subtotal - bill - pointsDiscount,
+    total: subtotal - bill,
     count: s.lines.reduce((a, l) => a + l.qty, 0),
   };
 }

@@ -168,7 +168,6 @@ function PayModal({ onClose, onDone }: { onClose: () => void; onDone: (s: SaleDe
           hold_id: cart.heldId,
           items: cart.lines.map((l) => ({ variant_id: l.variantId, qty: l.qty, discount: l.discount })),
           bill_discount: cart.billDiscount,
-          points_used: 0,
           payments: payments.filter((p) => p.amount > 0),
         })
       ).data,

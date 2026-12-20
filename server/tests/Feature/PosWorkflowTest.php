@@ -134,7 +134,6 @@ class PosWorkflowTest extends TestCase
         ])->assertCreated();
 
         $this->assertSame(8, StockService::stock($this->variant->id));
-        $this->assertSame(70, $customer->fresh()->points);
         $this->assertNotEmpty($res->json('invoice_no'));
 
         // Manager can apply >10% discount directly without opening a shift

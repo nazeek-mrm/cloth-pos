@@ -91,27 +91,12 @@ class SaleService
                 }
             }
 
-            // loyalty points
-            $customer = null;
-            $pointsUsed = (int) ($data['points_used'] ?? 0);
-            if (! empty($data['customer_id'])) {
-                $customer = Customer::lockForUpdate()->find($data['customer_id']);
-            }
-            if ($pointsUsed > 0) {
-                if (! $customer) {
-                    self::fail('points_used', 'Choose a customer to use points.');
-                }
-                if ($pointsUsed > $customer->points) {
-                    self::fail('points_used', 'The customer does not have that many points.');
-                }
-            }
-            $pointsDiscount = min($pointsUsed * 100, $subtotal - $billDiscount);
-            $pointsUsed = (int) ceil($pointsDiscount / 100);
+            $customer = ! empty($data['customer_id']) ? Customer::find($data['customer_id']) : null;
 
-            $total = $subtotal - $billDiscount - $pointsDiscount;
+            $total = $subtotal - $billDiscount;
 
-            // Share the bill-level and points discount across the lines, so a later return refunds only what was paid.
-            $extra = $billDiscount + $pointsDiscount;
+            // Share the bill-level discount across the lines, so a later return refunds only what was paid.
+            $extra = $billDiscount;
             $given = 0;
             $lastRow = count($rows) - 1;
             foreach ($rows as $i => $row) {
@@ -148,8 +133,6 @@ class SaleService
             // invoice number: KC-20261129-0001 (taken from a locked counter row, so numbers never repeat)
             $invoice = self::nextInvoiceNo($at);
 
-            $earned = $customer ? intdiv($total, (int) config('shop.points_per_cents')) : 0;
-
             $sale = Sale::create([
                 'invoice_no'    => $invoice,
                 'shift_id'      => $shift?->id,
@@ -157,12 +140,12 @@ class SaleService
                 'customer_id'   => $customer?->id,
                 'status'        => 'completed',
                 'subtotal'      => $grossTotal,
-                'discount'      => $lineDiscounts + $billDiscount + $pointsDiscount,
+                'discount'      => $lineDiscounts + $billDiscount,
                 'total'         => $total,
                 'paid'          => $tendered,
                 'change_due'    => $change,
-                'points_earned' => $earned,
-                'points_used'   => $pointsUsed,
+                'points_earned' => 0,
+                'points_used'   => 0,
                 'note'          => $data['note'] ?? null,
                 'completed_at'  => $at,
                 'created_at'    => $at,
@@ -178,10 +161,6 @@ class SaleService
                 if ($amount > 0) {
                     $sale->payments()->create(['method' => $method, 'amount' => $amount]);
                 }
-            }
-
-            if ($customer) {
-                $customer->update(['points' => $customer->points - $pointsUsed + $earned]);
             }
 
             // a recalled held bill is removed once it is paid
@@ -216,10 +195,6 @@ class SaleService
 
             foreach ($sale->items as $item) {
                 StockService::move($item->variant_id, $item->qty, 'void', $sale, "Void {$sale->invoice_no}", null, $user->id);
-            }
-
-            if ($sale->customer_id && $customer = Customer::lockForUpdate()->find($sale->customer_id)) {
-                $customer->update(['points' => max(0, $customer->points - $sale->points_earned + $sale->points_used)]);
             }
 
             $sale->update([

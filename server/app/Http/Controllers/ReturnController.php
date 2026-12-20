@@ -100,12 +100,6 @@ class ReturnController extends Controller
 
             $return->update(['refund_total' => $refundTotal]);
 
-            // take back the points that were earned on the refunded amount
-            if ($sale->customer_id && $customer = Customer::lockForUpdate()->find($sale->customer_id)) {
-                $back = intdiv($refundTotal, (int) config('shop.points_per_cents'));
-                $customer->update(['points' => max(0, $customer->points - $back)]);
-            }
-
             Audit::log(
                 'return_created',
                 "Return {$return->return_no} for bill {$sale->invoice_no}: refund LKR "
